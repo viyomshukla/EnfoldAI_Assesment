@@ -1,0 +1,79 @@
+{
+  "brand": "EnfoldAI",
+  "input_kind": "text",
+  "engine": "groq",
+  "audience": "elders",
+  "languages": [
+    "hi"
+  ],
+  "redacted_input": "Dear Customer, your XYZ Bank account will be BLOCKED today due to pending KYC. Update PAN immediately at hxxp://xyzbank-kyc-verify[.]in/update or call our officer [name] on [number hidden]. Ignore at your own risk. - XYZ Bank\n",
+  "redaction_counts": {
+    "links_disabled": 1,
+    "phone": 1,
+    "names": 1
+  },
+  "image_scan": null,
+  "analysis": {
+    "is_scam_related": true,
+    "scam_type": "kyc_update",
+    "scam_name": "KYC Update Threat",
+    "summary": "A fake SMS threatens to block your account unless you update KYC.",
+    "channel": "sms",
+    "hook": "Your bank never blocks accounts over SMS",
+    "lure_excerpt": "Update PAN to avoid account block",
+    "warning_signs": [
+      {
+        "icon": "lock",
+        "text": "Threat of account being blocked"
+      },
+      {
+        "icon": "link",
+        "text": "Suspicious URL for KYC update"
+      },
+      {
+        "icon": "phone",
+        "text": "Calls unknown officer for verification"
+      }
+    ],
+    "targets": "bank customers",
+    "actions": [
+      {
+        "icon": "stop",
+        "text": "Do not click the link"
+      },
+      {
+        "icon": "shield",
+        "text": "Verify on official app"
+      }
+    ],
+    "source": "model"
+  },
+  "safety_issues": {
+    "hi": []
+  },
+  "files": {
+    "hi": {
+      "poster": [
+        "poster_phone.jpg",
+        "poster_A4.pdf",
+        "poster_A4.png",
+        "poster_bw_check.jpg"
+      ],
+      "carousel": [
+        "carousel_01.jpg",
+        "carousel_02.jpg",
+        "carousel_03.jpg",
+        "carousel_04.jpg",
+        "carousel_05.jpg",
+        "carousel_06.jpg",
+        "carousel_07.jpg",
+        "carousel.pdf"
+      ],
+      "reel": {
+        "file": "reel.mp4",
+        "seconds": 35.8
+      }
+    }
+  },
+  "seconds_total": 19.5
+}

@@ -139,7 +139,8 @@ def _content_model(a: dict, lang: str, audience: str) -> dict:
         "app, KYC may stay in Latin letters. Write the helpline as 1930 in Latin digits, never native digits.\n"
         "Translate the MEANING naturally, as a local person would say it, not word for word. Signs are red flags "
         "the person can spot; actions are simple instructions.\n"
-        "Fields:\n- scam_name: max 5 words.\n- headline: the hook, max 8 words, punchy.\n"
+        "Fields:\n- scam_name: max 5 words.\n- headline: the hook as ONE complete, natural sentence (subject + "
+        "verb), max 9 words, e.g. 'बैंक कभी SMS पर खाता बंद नहीं करता'. Not a fragment, not a label.\n"
         "- hook_spoken: first line of a voiceover, said in under 3 seconds, max 10 words.\n"
         "- lure_excerpt: the bait as a short chat message, max 10 words, no real names/numbers/links/brands.\n"
         "- signs: 3 items (2-4 allowed). short: max 7 words for a slide. spoken: one sentence, max 14 words.\n"
@@ -194,4 +195,7 @@ def _final_check(c: dict, a: dict, lang: str) -> dict:
 def write_all(analysis: dict, langs: list[str], audience: str) -> dict:
     with ThreadPoolExecutor(max_workers=len(langs) or 1) as ex:
         futs = {l: ex.submit(write_content, analysis, l, audience) for l in langs}
-        return {l: f.result() for l, f in futs.items()}
+        out = {l: f.result() for l, f in futs.items()}
+    for c in out.values():
+        c["audience"] = audience
+    return out

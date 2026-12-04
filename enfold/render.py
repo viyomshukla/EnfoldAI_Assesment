@@ -21,7 +21,7 @@ FONT_URI = FONTS.resolve().as_uri()
 
 # Shrink a block until its content fits (long translations never overflow the frame).
 FIT_JS = """() => { for (const el of document.querySelectorAll('.fit')) {
-  let z = 1; el.style.zoom = z;
+  let z = parseFloat(el.dataset.z || 1); el.style.zoom = z;
   while ((el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) && z > 0.55) {
     z -= 0.03; el.style.zoom = z; } } }"""
 
@@ -82,7 +82,10 @@ class Renderer:
 
 def _ctx(c: dict, scam_type: str, w: int, h: int, **kw):
     lang = c["lang"]
-    return dict(c=c, ui=UI[lang], lang=lang, scam_icon=SCAMS[scam_type]["icon"], css=_css(w, h), w=w, h=h, **kw)
+    elders = c.get("audience") == "elders"
+    # Elders: fewer items and text that starts 15% larger (it only shrinks if it would not fit).
+    return dict(c=c, ui=UI[lang], lang=lang, scam_icon=SCAMS[scam_type]["icon"], css=_css(w, h), w=w, h=h,
+                zoom=1.15 if elders else 1, n_signs=2 if elders else 3, elders=elders, **kw)
 
 
 # ------------------------------------------------------------------ poster

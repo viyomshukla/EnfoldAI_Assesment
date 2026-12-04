@@ -1,6 +1,6 @@
 Your bank never blocks accounts over SMS
 They say your account will be blocked today
-Message contains a link to update KYC immediately
-They request your OTP, PIN or card details
-Never click the link, go to official app
+Message contains a link that is not from your bank
+They request your PAN, OTP or PIN through SMS
+Never click the link, it’s a scam
 Lost money? Call 1930 right away, and report at cybercrime dot gov dot in.

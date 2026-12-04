@@ -1,40 +1,41 @@
 {
-  "scam_name": "नकली KYC अपडेट स्कैम",
-  "headline": "धोखा: SMS से खाता बंद नहीं",
-  "hook_spoken": "बैंक कभी SMS पर खाता नहीं बंद करता",
-  "lure_excerpt": "आपका खाता बंद होगा, अभी KYC अपडेट करें",
+  "scam_name": "KYC अपडेट धोखा",
+  "headline": "बैंक कभी SMS पर खाता बंद नहीं करता",
+  "hook_spoken": "ध्यान दें, आपका बैंक SMS पर खाता नहीं बंद करता",
+  "lure_excerpt": "PAN अपडेट करो, नहीं तो खाता बंद",
   "signs": [
     {
       "icon": "clock",
-      "short": "धमकी: आज खाता बंद",
-      "spoken": "वे कहते हैं आपका खाता आज ही बंद हो जाएगा"
+      "short": "धमकी: आज खाता बंद होगा",
+      "spoken": "वे कहते हैं कि आपका खाता आज ही ब्लॉक हो जाएगा"
     },
     {
       "icon": "link",
-      "short": "KYC अपडेट लिंक",
-      "spoken": "संदेश में लिंक पर क्लिक करके तुरंत KYC करने को कहता है"
+      "short": "अजनबी लिंक से KYC अपडेट",
+      "spoken": "संदेश में दिया गया लिंक अनजान स्रोत का है, भरोसा न करें"
     },
     {
       "icon": "lock",
-      "short": "OTP या PIN माँगता",
-      "spoken": "आपसे OTP, PIN या कार्ड नंबर देने को कहता है"
+      "short": "OTP या PIN माँग रहा",
+      "spoken": "वे आपके OTP, PIN या कार्ड नंबर पूछते हैं, मत दें"
     }
   ],
   "actions": [
     {
       "icon": "stop",
       "short": "लिंक न खोलें",
-      "spoken": "कभी भी ऐसे लिंक पर क्लिक न करें, सीधे ऐप या शाखा पर जाएँ"
+      "spoken": "अजनबी लिंक पर क्लिक न करें, सीधे बैंक ऐप या शाखा पर जाएँ"
     },
     {
-      "icon": "lock",
-      "short": "OTP या PIN न दें",
-      "spoken": "किसी को अपना OTP, PIN या पासवर्ड कभी न बताएं"
+      "icon": "shield",
+      "short": "1930 या cybercrime.gov.in पर रिपोर्ट करें",
+      "spoken": "अगर ऐसा संदेश मिला तो तुरंत 1930 या cybercrime.gov.in पर रिपोर्ट करें"
     }
   ],
-  "share_text": "अगर आपको ऐसा SMS मिला, लिंक न खोलें, आधिकारिक ऐप से जांचें। रिपोर्ट करें cybercrime.gov.in पर। Helpline 1930",
-  "alt_text": "Poster shows warning about fake KYC update scam with red alert icons and simple steps to ignore links and verify via official app.",
+  "share_text": "ध्यान दें, बैंक कभी SMS पर खाता बंद नहीं करता। अजनबी लिंक पर क्लिक न करें, सीधे ऐप या शाखा पर जाएँ। रिपोर्ट: cybercrime.gov.in Helpline 1930",
+  "alt_text": "यह पोस्टर नकली KYC अपडेट के बारे में चेतावनी देता है, लाल चिन्हों के साथ लिंक न खोलने और 1930 पर रिपोर्ट करने की सलाह देता है",
   "source": "model",
   "lang": "hi",
-  "safety_issues": []
+  "safety_issues": [],
+  "audience": "family"
 }

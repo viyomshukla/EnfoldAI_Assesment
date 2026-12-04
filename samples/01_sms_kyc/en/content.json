@@ -1,40 +1,41 @@
 {
   "scam_name": "Fake KYC Update Scam",
-  "headline": "Don't fall for fake KYC alerts",
+  "headline": "Your bank never blocks account via SMS",
   "hook_spoken": "Your bank never blocks accounts over SMS",
-  "lure_excerpt": "Your account will be blocked, update PAN now",
+  "lure_excerpt": "Update your PAN now to avoid block",
   "signs": [
     {
-      "icon": "clock",
+      "icon": "lock",
       "short": "Threat: account blocked today",
       "spoken": "They say your account will be blocked today"
     },
     {
       "icon": "link",
-      "short": "Link asks to update KYC",
-      "spoken": "Message contains a link to update KYC immediately"
+      "short": "Unknown link to update KYC",
+      "spoken": "Message contains a link that is not from your bank"
     },
     {
-      "icon": "lock",
-      "short": "Asks for OTP or PIN",
-      "spoken": "They request your OTP, PIN or card details"
+      "icon": "badge",
+      "short": "Asks for PAN, OTP, PIN",
+      "spoken": "They request your PAN, OTP or PIN through SMS"
     }
   ],
   "actions": [
     {
       "icon": "stop",
       "short": "Do not click the link",
-      "spoken": "Never click the link, go to official app"
+      "spoken": "Never click the link, it’s a scam"
     },
     {
-      "icon": "lock",
-      "short": "Never share OTP or PIN",
-      "spoken": "Never share OTP, PIN or card info with anyone"
+      "icon": "shield",
+      "short": "Report to 1930 or cybercrime",
+      "spoken": "Report the message to Helpline 1930 or cybercrime.gov.in"
     }
   ],
-  "share_text": "Beware fake KYC messages that threaten account block. Do not click links or share OTP. Report at cybercrime.gov.in. Helpline 1930",
-  "alt_text": "Poster warns about fake KYC update scams, shows red flags and safe steps.",
+  "share_text": "Beware! Fake KYC update messages ask for PAN, OTP or PIN. Do not click any link. Report to 1930 or cybercrime.gov.in. Helpline 1930",
+  "alt_text": "Poster warns about fake KYC update SMS that threatens account blocking, showing red‑flag signs and steps to ignore link and report to 1930.",
   "source": "model",
   "lang": "en",
-  "safety_issues": []
+  "safety_issues": [],
+  "audience": "family"
 }

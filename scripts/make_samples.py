@@ -20,13 +20,16 @@ JOBS = [
     ("04_screenshot_qr_cashback.png",      ["hi", "en"],       "shopkeepers"),
     ("05_voice_note_electricity.mp3",      ["hi", "en", "bn"], "family"),
     ("06_victim_story_loan_app.txt",       ["hi", "en", "mr", "te", "kn", "gu", "ml"], "family"),
+    # same SMS as 01, written for a different audience: larger text, fewer items, slower voice
+    ("01_sms_kyc.txt",                     ["hi"],             "elders", "07_sms_kyc_for_elders"),
 ]
 
 has_key = llm.available()
 audio_ok = any(p in ("groq", "gemini") for p in llm.providers())
-for fname, langs, audience in JOBS:
+for fname, langs, audience, *name in JOBS:
     src = ROOT / "inputs" / fname
-    if (ROOT / "samples" / src.stem / "report.json").exists() and "--force" not in sys.argv:
+    name = name[0] if name else src.stem
+    if (ROOT / "samples" / name / "report.json").exists() and "--force" not in sys.argv:
         print(f"done already: {fname} (use --force to redo)"); continue
     if src.suffix == ".png" and not has_key:
         print(f"skip {fname}: screenshots need an API key"); continue
@@ -36,4 +39,4 @@ for fname, langs, audience in JOBS:
         langs = [l for l in langs if l in ("hi", "en")]
         audience = "family"
     print(f"\n=== {fname} → {langs} ({audience})")
-    run(str(src), langs, ("poster", "carousel", "reel"), audience, ROOT / "samples", name=src.stem)
+    run(str(src), langs, ("poster", "carousel", "reel"), audience, ROOT / "samples", name=name)

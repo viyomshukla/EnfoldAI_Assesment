@@ -28,6 +28,7 @@ for run in a.runs:
         for lang in rep["languages"]:
             d = run / lang
             c = json.loads((d / "content.json").read_text(encoding="utf-8"))
+            c.setdefault("audience", rep["audience"])
             if "poster" in formats:
                 poster(r, c, sid, d)
             if "carousel" in formats:

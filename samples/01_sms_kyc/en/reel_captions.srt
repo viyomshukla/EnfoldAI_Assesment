@@ -7,25 +7,33 @@ Your bank never blocks accounts over SMS
 They say your account will be blocked today
 
 3
-00:00:07,780 --> 00:00:12,590
-Message contains a link to update KYC immediately
+00:00:07,780 --> 00:00:10,197
+Message contains a link that
 
 4
-00:00:12,590 --> 00:00:16,990
-They request your OTP, PIN or card details
+00:00:10,197 --> 00:00:12,010
+is not from your bank
 
 5
-00:00:16,990 --> 00:00:20,770
-Never click the link, go to official app
+00:00:12,010 --> 00:00:14,911
+They request your PAN, OTP
 
 6
-00:00:20,770 --> 00:00:23,796
-Lost money? Call 1930 right
+00:00:14,911 --> 00:00:16,920
+or PIN through SMS
 
 7
-00:00:23,796 --> 00:00:27,159
-away, and report at cybercrime
+00:00:16,920 --> 00:00:20,290
+Never click the link, it’s a scam
 
 8
-00:00:27,159 --> 00:00:28,840
+00:00:20,290 --> 00:00:23,316
+Lost money? Call 1930 right
+
+9
+00:00:23,316 --> 00:00:26,679
+away, and report at cybercrime
+
+10
+00:00:26,679 --> 00:00:28,360
 dot gov dot in.

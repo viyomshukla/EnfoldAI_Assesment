@@ -28,7 +28,7 @@
 </style></head>
 <body><div class="page {{ variant }}" role="img" aria-label="{{ c.alt_text }}">
   <div class="band">{{ icon('warning') }}<span>{{ ui.alert }}</span><span class="brand">{{ ui.made }} <b>EnfoldAI</b></span></div>
-  <div class="main fit">
+  <div class="main fit" data-z="{{ zoom }}">
   <div class="hero">
     <div class="circle white">{{ icon(scam_icon) }}</div>
     <div><div class="name">{{ c.scam_name }}</div><h1>{{ c.headline }}</h1></div>
@@ -36,7 +36,7 @@
   <div class="section">
     <h2>{{ ui.signs }}</h2>
     <div class="signs">
-      {% for s in c.signs[:3] %}<div class="sign"><div class="circle">{{ icon(s.icon) }}</div><div>{{ s.short }}</div></div>{% endfor %}
+      {% for s in c.signs[:n_signs] %}<div class="sign"><div class="circle">{{ icon(s.icon) }}</div><div>{{ s.short }}</div></div>{% endfor %}
     </div>
   </div>
   <div class="section">

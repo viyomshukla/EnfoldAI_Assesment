@@ -22,7 +22,7 @@
 /* reel only */
 .caption { margin: 0 calc(var(--u) * 5) calc(var(--u) * 12); background: var(--black); color: var(--white);
   border-radius: calc(var(--u) * 3); padding: calc(var(--u) * 3.4) calc(var(--u) * 4);
-  font-size: calc(var(--u) * {{ 6.4 if caption and caption|length < 40 else 5.4 }}); font-weight: 800; text-align: center; min-height: calc(var(--u) * 18);
+  font-size: calc(var(--u) * {{ (6.4 if caption and caption|length < 40 else 5.4) * (1.15 if elders else 1) }}); font-weight: 800; text-align: center; min-height: calc(var(--u) * 18);
   display: flex; align-items: center; justify-content: center; }
 .help .caption { background: var(--yellow); color: var(--black); }
 .progress { position: absolute; left: 0; bottom: 0; height: calc(var(--u) * 1.6); background: var(--black); width: {{ progress }}%; }
@@ -31,7 +31,7 @@
 </style></head>
 <body><div class="page {{ 'help' if kind == 'help' else '' }} {{ 'reel' if reel else '' }}">
   <div class="band">{{ icon('warning') }}<span>{{ ui.alert }}</span><span class="brand">{{ ui.made }} <b>EnfoldAI</b></span></div>
-  <div class="body fit">
+  <div class="body fit" data-z="{{ zoom }}">
   {% if kind == 'cover' %}
     <div class="big"><div class="circle white">{{ icon(scam_icon) }}</div></div>
     <div class="count"><span class="chip">{{ c.scam_name }}</span></div>

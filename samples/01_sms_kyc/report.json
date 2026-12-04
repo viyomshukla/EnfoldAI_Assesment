@@ -17,23 +17,23 @@
   "analysis": {
     "is_scam_related": true,
     "scam_type": "kyc_update",
-    "scam_name": "Fake KYC Update Scam",
-    "summary": "A message threatens account blockage unless you update your PAN via a fake link.",
+    "scam_name": "KYC Update Threat",
+    "summary": "Message threatens account block unless you update KYC via a link.",
     "channel": "sms",
     "hook": "Your bank never blocks accounts over SMS",
-    "lure_excerpt": "Your account will be blocked, update PAN now",
+    "lure_excerpt": "Update your PAN now to prevent block",
     "warning_signs": [
       {
         "icon": "lock",
-        "text": "Threat: account will be blocked today"
+        "text": "Threat of account blocked today"
       },
       {
         "icon": "link",
-        "text": "Link asks to update KYC immediately"
+        "text": "Link to update KYC via unknown URL"
       },
       {
-        "icon": "shield",
-        "text": "Requests personal PAN via unknown website"
+        "icon": "badge",
+        "text": "Requests PAN details through SMS"
       }
     ],
     "targets": "bank customers",
@@ -43,8 +43,8 @@
         "text": "Do not click the link"
       },
       {
-        "icon": "bank",
-        "text": "Verify request on official banking app"
+        "icon": "shield",
+        "text": "Report to 1930 or cybercrime.gov.in"
       }
     ],
     "source": "model"
@@ -73,7 +73,7 @@
       ],
       "reel": {
         "file": "reel.mp4",
-        "seconds": 34.4
+        "seconds": 36.7
       }
     },
     "en": {
@@ -95,9 +95,9 @@
       ],
       "reel": {
         "file": "reel.mp4",
-        "seconds": 28.8
+        "seconds": 28.4
       }
     }
   },
-  "seconds_total": 29.5
+  "seconds_total": 35.4
 }

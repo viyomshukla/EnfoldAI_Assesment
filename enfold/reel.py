@@ -57,6 +57,8 @@ def _chunks(text: str, max_words: int = 6) -> list[str]:
 def make_reel(r: Renderer, c: dict, scam_type: str, outdir: Path, rate: str = "+5%") -> dict:
     lang = c["lang"]
     voice = LANGUAGES[lang]["voice"]
+    if c.get("audience") == "elders":
+        rate = "-10%"  # slower, calmer voice for parents and grandparents
     outdir = Path(outdir).resolve()
     work = outdir / "_reel"
     work.mkdir(parents=True, exist_ok=True)

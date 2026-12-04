@@ -1,0 +1,41 @@
+{
+  "scam_name": "KYC अपडेट धोखा",
+  "headline": "ध्यान दें! नकली KYC संदेश",
+  "hook_spoken": "बैंक कभी SMS पर खाता बंद नहीं करता",
+  "lure_excerpt": "अपना PAN अपडेट करें, नहीं तो खाता बंद",
+  "signs": [
+    {
+      "icon": "clock",
+      "short": "आज खाता बंद हो सकता है",
+      "spoken": "वे कहते हैं आपका खाता आज बंद हो जाएगा"
+    },
+    {
+      "icon": "link",
+      "short": "KYC अपडेट का लिंक मिला",
+      "spoken": "संदेश में दिया गया लिंक भरोसेमंद नहीं लगता"
+    },
+    {
+      "icon": "lock",
+      "short": "OTP या PIN माँगा",
+      "spoken": "वे आपका OTP, PIN या कार्ड नंबर पूछते हैं"
+    }
+  ],
+  "actions": [
+    {
+      "icon": "stop",
+      "short": "लिंक न खोलें",
+      "spoken": "कभी भी अजनबी लिंक पर क्लिक न करें"
+    },
+    {
+      "icon": "shield",
+      "short": "ऑफ़िशियल ऐप से जाँचें",
+      "spoken": "सिर्फ अपने बैंक के आधिकारिक ऐप या शाखा में जांचें"
+    }
+  ],
+  "share_text": "ध्यान दें, नकली KYC अपडेट संदेश में लिंक न खोलें, अपना OTP या PIN कभी न दें। मदद के लिए cybercrime.gov.in देखें। Helpline 1930",
+  "alt_text": "Poster warns about fake KYC update scams, lists red flags and safe actions for elders.",
+  "source": "model",
+  "lang": "hi",
+  "safety_issues": [],
+  "audience": "elders"
+}
