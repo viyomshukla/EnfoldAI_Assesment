@@ -143,6 +143,57 @@ if run_dir and Path(run_dir, "report.json").exists():
     m1.metric("Scam type", a["scam_type"].replace("_", " "))
     m2.metric("Details removed", sum(rep["redaction_counts"].values()))
     m3.metric("Made in", f"{rep['seconds_total']} s")
+    st.divider()
+    st.subheader("🛡️ Safety & Privacy Report")
+
+    counts = rep.get("redaction_counts", {})
+    image_scan = rep.get("image_scan") or {}
+    issues = rep.get("safety_issues", {})
+
+    total_issues = sum(
+        len(v) for v in issues.values()
+    )
+
+    personal_details = sum(
+        v for k, v in counts.items()
+        if k != "links_disabled"
+    )
+
+    s1, s2, s3, s4 = st.columns(4)
+
+    s1.metric(
+        "Personal Details Removed",
+        personal_details
+    )
+
+    s2.metric(
+        "Unsafe Links Disabled",
+        counts.get("links_disabled", 0)
+    )
+
+    s3.metric(
+        "QR Codes Detected",
+        image_scan.get("qr_codes_blurred", 0)
+    )
+
+    s4.metric(
+        "Safety Violations Detected",
+        total_issues
+    )
+
+    if total_issues == 0:
+        st.success(
+            "No violations detected by automated safety checks."
+        )
+    else:
+        st.error("Safety validation failed.")
+        st.stop()
+
+    st.caption(
+        "Automated checks may not detect every personal detail."
+    )
+
+    st.divider()
     with st.expander("What the studio understood (and what it removed)"):
         st.markdown(f"**Hook:** {a['hook']}  \n**Targets:** {a['targets']}")
         st.markdown("**Warning signs:** " + " · ".join(s["text"] for s in a["warning_signs"]))
