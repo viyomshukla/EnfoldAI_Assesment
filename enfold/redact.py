@@ -175,7 +175,6 @@ def scan_image(path: str | Path, out_path: str | Path | None = None) -> dict:
             x1, y1 = min(img.shape[1], x + w + pad), min(img.shape[0], y + h + pad)
             roi = img[y0:y1, x0:x1]
             if roi.size:
-                small = cv2.resize(roi, (8, 8), interpolation=cv2.INTER_LINEAR)
-                img[y0:y1, x0:x1] = cv2.resize(small, (x1 - x0, y1 - y0), interpolation=cv2.INTER_NEAREST)
+                img[y0:y1, x0:x1] = 0
         cv2.imencode(".jpg", img)[1].tofile(str(out_path))
     return {"qr": len(boxes) - len(faces), "faces": len(faces), "qr_payloads": payloads}

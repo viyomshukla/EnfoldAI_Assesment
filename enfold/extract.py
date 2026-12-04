@@ -1,4 +1,5 @@
 """Turn any input into plain text: typed text, screenshot, audio / voice note, web article."""
+from tempfile import TemporaryDirectory
 from __future__ import annotations
 
 from pathlib import Path
@@ -36,15 +37,31 @@ def extract(source: str, kind: str | None = None, workdir: Path | None = None) -
         info["text"] = Path(source).read_text(encoding="utf-8")
         info["kind"] = "text"
     elif kind == "image":
-        preview = (workdir / "input_preview_blurred.jpg") if workdir else None
-        scan = scan_image(source, preview)
-        info["image_scan"] = {"qr_codes_blurred": scan["qr"], "faces_blurred": scan["faces"]}
         if not llm.available():
-            raise RuntimeError("Screenshot input needs an API key in .env (any of Anthropic, Gemini or Groq)")
-        text = llm.read_image(source)
-        if scan["qr_payloads"]:
-            text += "\n[QR code in image points to: " + ", ".join(scan["qr_payloads"]) + "]"
-        info["text"] = text
+            raise RuntimeError(
+                "Screenshot input needs an API key in .env"
+            )
+
+        with TemporaryDirectory() as temp_dir:
+            preview = Path(temp_dir) / "sanitized.jpg"
+
+            scan = scan_image(source, preview)
+
+            if not preview.exists():
+                raise ValueError("Unable to sanitize screenshot.")
+
+            info["image_scan"] = {
+                "qr_codes_blurred": scan["qr"],
+                "faces_blurred": scan["faces"]
+            }
+
+            text = llm.read_image(str(preview))
+
+            if scan["qr_payloads"]:
+                text += "\n[QR code in image points to: "
+                text += ", ".join(scan["qr_payloads"]) + "]"
+
+            info["text"] = text
     elif kind == "audio":
         info["text"] = llm.transcribe(source)
     elif kind == "url":
