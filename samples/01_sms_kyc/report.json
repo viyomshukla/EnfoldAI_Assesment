@@ -1,7 +1,7 @@
 {
   "brand": "EnfoldAI",
   "input_kind": "text",
-  "engine": "offline (curated knowledge base)",
+  "engine": "groq",
   "audience": "family",
   "languages": [
     "hi",
@@ -17,37 +17,37 @@
   "analysis": {
     "is_scam_related": true,
     "scam_type": "kyc_update",
-    "scam_name": "Fake bank KYC update",
-    "summary": "Looks like a fake bank kyc update (offline keyword match).",
-    "channel": "other",
+    "scam_name": "Fake KYC Update Scam",
+    "summary": "A message threatens account blockage unless you update your PAN via a fake link.",
+    "channel": "sms",
     "hook": "Your bank never blocks accounts over SMS",
-    "lure_excerpt": "Your account will be blocked today. Update KYC now.",
+    "lure_excerpt": "Your account will be blocked, update PAN now",
     "warning_signs": [
       {
-        "icon": "clock",
-        "text": "Threat: account blocked today"
+        "icon": "lock",
+        "text": "Threat: account will be blocked today"
       },
       {
         "icon": "link",
-        "text": "A link to 'update KYC'"
+        "text": "Link asks to update KYC immediately"
       },
       {
-        "icon": "lock",
-        "text": "Asks for OTP, PIN or card number"
+        "icon": "shield",
+        "text": "Requests personal PAN via unknown website"
       }
     ],
-    "targets": "Anyone with a phone",
+    "targets": "bank customers",
     "actions": [
       {
         "icon": "stop",
-        "text": "Don't click. Visit your branch or official app"
+        "text": "Do not click the link"
       },
       {
-        "icon": "lock",
-        "text": "Never share OTP or PIN with anyone"
+        "icon": "bank",
+        "text": "Verify request on official banking app"
       }
     ],
-    "source": "offline"
+    "source": "model"
   },
   "safety_issues": {
     "hi": [],
@@ -73,7 +73,7 @@
       ],
       "reel": {
         "file": "reel.mp4",
-        "seconds": 33.3
+        "seconds": 34.4
       }
     },
     "en": {
@@ -95,9 +95,9 @@
       ],
       "reel": {
         "file": "reel.mp4",
-        "seconds": 31.2
+        "seconds": 28.8
       }
     }
   },
-  "seconds_total": 19.6
+  "seconds_total": 29.5
 }

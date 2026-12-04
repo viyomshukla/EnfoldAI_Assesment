@@ -1,0 +1,40 @@
+{
+  "scam_name": "Fake electricity bill threat",
+  "headline": "Power cut warning? It's a scam!",
+  "hook_spoken": "Don't believe a text saying power will be cut!",
+  "lure_excerpt": "Your bill unpaid, power will be cut tonight",
+  "signs": [
+    {
+      "icon": "bolt",
+      "short": "Threat of power cut tonight",
+      "spoken": "They say your electricity will be shut off tonight if you don't pay."
+    },
+    {
+      "icon": "phone",
+      "short": "Caller uses personal mobile number",
+      "spoken": "The person calls from a private number, not an official office line."
+    },
+    {
+      "icon": "clock",
+      "short": "Urgent action demanded immediately",
+      "spoken": "They pressure you to act right now, saying it's an emergency."
+    }
+  ],
+  "actions": [
+    {
+      "icon": "stop",
+      "short": "Hang up, do not call back",
+      "spoken": "End the call and never call the number again."
+    },
+    {
+      "icon": "shield",
+      "short": "Report scam via 1930 or cybercrime",
+      "spoken": "Contact Helpline 1930 or file a complaint at cybercrime.gov.in."
+    }
+  ],
+  "share_text": "Beware! Fake messages say your electricity will be cut tonight. Do not pay or share any link. Report to 1930 or cybercrime.gov.in. Helpline 1930",
+  "alt_text": "Poster shows warning about fake electricity bill scam with red icons and simple steps to hang up and report.",
+  "source": "model",
+  "lang": "en",
+  "safety_issues": []
+}

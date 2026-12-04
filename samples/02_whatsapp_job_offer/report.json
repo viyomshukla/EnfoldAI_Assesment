@@ -1,8 +1,8 @@
 {
   "brand": "EnfoldAI",
   "input_kind": "text",
-  "engine": "offline (curated knowledge base)",
-  "audience": "family",
+  "engine": "groq",
+  "audience": "youth",
   "languages": [
     "hi",
     "en"
@@ -17,37 +17,37 @@
   "analysis": {
     "is_scam_related": true,
     "scam_type": "job_task",
-    "scam_name": "Fake job / task scam",
-    "summary": "Looks like a fake job / task scam (offline keyword match).",
-    "channel": "other",
+    "scam_name": "Fake work-from-home job",
+    "summary": "A bogus online job promises high daily earnings for simple tasks.",
+    "channel": "whatsapp",
     "hook": "Easy money for 'likes' is a trap",
-    "lure_excerpt": "Earn ₹5,000 daily. Just like videos from home.",
+    "lure_excerpt": "Earn ₹3,000‑₹8,000 daily for simple tasks",
     "warning_signs": [
       {
-        "icon": "money",
-        "text": "Pays small amounts first to win trust"
-      },
-      {
-        "icon": "chart",
-        "text": "Asks you to 'invest' for bigger tasks"
-      },
-      {
         "icon": "briefcase",
-        "text": "Job offer with no interview"
+        "text": "No interview, no experience needed"
+      },
+      {
+        "icon": "money",
+        "text": "Earn thousands daily, unrealistic"
+      },
+      {
+        "icon": "chat",
+        "text": "Ask for UPI ID before any work"
       }
     ],
-    "targets": "Anyone with a phone",
+    "targets": "People seeking quick online income",
     "actions": [
       {
         "icon": "stop",
-        "text": "Real jobs never ask you to pay"
+        "text": "Do not share UPI details"
       },
       {
-        "icon": "phone",
-        "text": "Stop chatting and block the contact"
+        "icon": "shield",
+        "text": "Report to 1930"
       }
     ],
-    "source": "offline"
+    "source": "model"
   },
   "safety_issues": {
     "hi": [],
@@ -73,7 +73,7 @@
       ],
       "reel": {
         "file": "reel.mp4",
-        "seconds": 31.5
+        "seconds": 34.5
       }
     },
     "en": {
@@ -95,9 +95,9 @@
       ],
       "reel": {
         "file": "reel.mp4",
-        "seconds": 29.4
+        "seconds": 32.1
       }
     }
   },
-  "seconds_total": 18.6
+  "seconds_total": 59.3
 }

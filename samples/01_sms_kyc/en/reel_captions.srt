@@ -3,33 +3,29 @@
 Your bank never blocks accounts over SMS
 
 2
-00:00:04,190 --> 00:00:08,570
-Warning sign: Threat, account blocked today
+00:00:04,190 --> 00:00:07,780
+They say your account will be blocked today
 
 3
-00:00:08,570 --> 00:00:13,020
-Warning sign: A link to 'update KYC'
+00:00:07,780 --> 00:00:12,590
+Message contains a link to update KYC immediately
 
 4
-00:00:13,020 --> 00:00:16,110
-Warning sign: Asks for OTP,
+00:00:12,590 --> 00:00:16,990
+They request your OTP, PIN or card details
 
 5
-00:00:16,110 --> 00:00:18,170
-PIN or card number
+00:00:16,990 --> 00:00:20,770
+Never click the link, go to official app
 
 6
-00:00:18,170 --> 00:00:23,170
-Don't click. Visit your branch or official app
-
-7
-00:00:23,170 --> 00:00:26,196
+00:00:20,770 --> 00:00:23,796
 Lost money? Call 1930 right
 
-8
-00:00:26,196 --> 00:00:29,559
+7
+00:00:23,796 --> 00:00:27,159
 away, and report at cybercrime
 
-9
-00:00:29,559 --> 00:00:31,240
+8
+00:00:27,159 --> 00:00:28,840
 dot gov dot in.

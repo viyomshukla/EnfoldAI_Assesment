@@ -1,39 +1,43 @@
 1
-00:00:00,000 --> 00:00:04,020
-Police never arrest anyone on a video call
+00:00:00,000 --> 00:00:03,270
+Police never arrest you on video
 
 2
-00:00:04,020 --> 00:00:07,064
-Warning sign: Caller claims to
+00:00:03,270 --> 00:00:05,567
+They say they are police
 
 3
-00:00:07,064 --> 00:00:09,600
-be police, CBI or customs
+00:00:05,567 --> 00:00:07,290
+or CBI on the call
 
 4
-00:00:09,600 --> 00:00:12,065
-Warning sign: Keeps you on
+00:00:07,290 --> 00:00:09,335
+They keep you on video
 
 5
-00:00:12,065 --> 00:00:14,150
-a video call for hours
+00:00:09,335 --> 00:00:10,730
+for a long time
 
 6
-00:00:14,150 --> 00:00:18,740
-Warning sign: Demands money to 'clear your name'
+00:00:10,730 --> 00:00:13,220
+They demand cash or transfer
 
 7
-00:00:18,740 --> 00:00:23,050
-Hang up. Tell your family right away
+00:00:13,220 --> 00:00:14,820
+to clear your name
 
 8
-00:00:23,050 --> 00:00:26,076
-Lost money? Call 1930 right
+00:00:14,820 --> 00:00:18,550
+End the call right away and tell family
 
 9
-00:00:26,076 --> 00:00:29,439
-away, and report at cybercrime
+00:00:18,550 --> 00:00:21,576
+Lost money? Call 1930 right
 
 10
-00:00:29,439 --> 00:00:31,120
+00:00:21,576 --> 00:00:24,939
+away, and report at cybercrime
+
+11
+00:00:24,939 --> 00:00:26,620
 dot gov dot in.

@@ -1,0 +1,104 @@
+{
+  "brand": "EnfoldAI",
+  "input_kind": "image",
+  "engine": "groq",
+  "audience": "shopkeepers",
+  "languages": [
+    "hi",
+    "en"
+  ],
+  "redacted_input": "[number hidden]\n\nCongratulations! 🎉 You have won ₹2,000 cashback from your UPI app Dwaal offer.\n\nScan this QR code and enter your UPI PIN to RECEIVE the money in your account. Offer valid only 30 minutes!\n\nIf any problem, call customer support [number hidden].\n- Team Rewards\n[Screen: This is a screenshot of a mobile chat interface displaying a fraudulent message that includes a QR code.]\n[QR code in image points to: hxxp://cashback-reward-claim[.]example/pay?amt=2000]",
+  "redaction_counts": {
+    "phone": 2
+  },
+  "image_scan": {
+    "qr_codes_blurred": 1,
+    "faces_blurred": 0
+  },
+  "analysis": {
+    "is_scam_related": true,
+    "scam_type": "upi_qr",
+    "scam_name": "UPI QR cashback scam",
+    "summary": "A fake UPI cashback offer asks you to scan a QR code and enter your PIN to claim money.",
+    "channel": "whatsapp",
+    "hook": "To receive money, you never enter your PIN",
+    "lure_excerpt": "Win ₹2,000 cashback, scan QR to receive",
+    "warning_signs": [
+      {
+        "icon": "qr",
+        "text": "Scan QR to claim money"
+      },
+      {
+        "icon": "lock",
+        "text": "Enter your UPI PIN to receive"
+      },
+      {
+        "icon": "clock",
+        "text": "Offer expires in 30 minutes"
+      }
+    ],
+    "targets": "users of mobile payment apps",
+    "actions": [
+      {
+        "icon": "stop",
+        "text": "Don't scan QR or share PIN"
+      },
+      {
+        "icon": "shield",
+        "text": "Report to 1930"
+      }
+    ],
+    "source": "model"
+  },
+  "safety_issues": {
+    "hi": [],
+    "en": []
+  },
+  "files": {
+    "hi": {
+      "poster": [
+        "poster_phone.jpg",
+        "poster_A4.pdf",
+        "poster_A4.png",
+        "poster_bw_check.jpg"
+      ],
+      "carousel": [
+        "carousel_01.jpg",
+        "carousel_02.jpg",
+        "carousel_03.jpg",
+        "carousel_04.jpg",
+        "carousel_05.jpg",
+        "carousel_06.jpg",
+        "carousel_07.jpg",
+        "carousel.pdf"
+      ],
+      "reel": {
+        "file": "reel.mp4",
+        "seconds": 31.4
+      }
+    },
+    "en": {
+      "poster": [
+        "poster_phone.jpg",
+        "poster_A4.pdf",
+        "poster_A4.png",
+        "poster_bw_check.jpg"
+      ],
+      "carousel": [
+        "carousel_01.jpg",
+        "carousel_02.jpg",
+        "carousel_03.jpg",
+        "carousel_04.jpg",
+        "carousel_05.jpg",
+        "carousel_06.jpg",
+        "carousel_07.jpg",
+        "carousel.pdf"
+      ],
+      "reel": {
+        "file": "reel.mp4",
+        "seconds": 28.9
+      }
+    }
+  },
+  "seconds_total": 52.2
+}

@@ -1,6 +1,6 @@
 Your bank never blocks accounts over SMS
-Warning sign: Threat, account blocked today
-Warning sign: A link to 'update KYC'
-Warning sign: Asks for OTP, PIN or card number
-Don't click. Visit your branch or official app
+They say your account will be blocked today
+Message contains a link to update KYC immediately
+They request your OTP, PIN or card details
+Never click the link, go to official app
 Lost money? Call 1930 right away, and report at cybercrime dot gov dot in.

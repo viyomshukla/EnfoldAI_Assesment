@@ -1,40 +1,40 @@
 {
-  "scam_name": "'Digital arrest' scam",
-  "headline": "Police never arrest anyone on a video call",
-  "hook_spoken": "Police never arrest anyone on a video call",
-  "lure_excerpt": "This is CBI. A case is filed in your name.",
+  "scam_name": "Digital Arrest Scam",
+  "headline": "Beware fake police video calls",
+  "hook_spoken": "Police never arrest you on video",
+  "lure_excerpt": "You are under digital arrest, pay now",
   "signs": [
     {
       "icon": "badge",
-      "short": "Caller claims to be police, CBI or customs",
-      "spoken": "Warning sign: Caller claims to be police, CBI or customs"
+      "short": "Claims to be police",
+      "spoken": "They say they are police or CBI on the call"
     },
     {
       "icon": "video",
-      "short": "Keeps you on a video call for hours",
-      "spoken": "Warning sign: Keeps you on a video call for hours"
+      "short": "Keeps you on video call",
+      "spoken": "They keep you on video for a long time"
     },
     {
       "icon": "money",
-      "short": "Demands money to 'clear your name'",
-      "spoken": "Warning sign: Demands money to 'clear your name'"
+      "short": "Asks for money to clear name",
+      "spoken": "They demand cash or transfer to clear your name"
     }
   ],
   "actions": [
     {
-      "icon": "phone",
-      "short": "Hang up. Tell your family right away",
-      "spoken": "Hang up. Tell your family right away"
+      "icon": "stop",
+      "short": "Hang up immediately",
+      "spoken": "End the call right away and tell family"
     },
     {
-      "icon": "stop",
-      "short": "No real agency asks you to transfer money",
-      "spoken": "No real agency asks you to transfer money"
+      "icon": "shield",
+      "short": "Report to 1930",
+      "spoken": "Call 1930 or visit cybercrime.gov.in to report"
     }
   ],
-  "share_text": "SCAM ALERT: Police never arrest anyone on a video call. Call 1930 · cybercrime.gov.in",
-  "alt_text": "SCAM ALERT — Police never arrest anyone on a video call. Caller claims to be police, CBI or customs; Keeps you on a video call for hours; Demands money to 'clear your name'. Call 1930",
-  "source": "curated",
+  "share_text": "If someone calls saying you are under digital arrest and asks for money, do not pay. Hang up and report to cybercrime.gov.in. Helpline 1930",
+  "alt_text": "Poster shows warning about fake police video call scams, lists signs and what to do.",
+  "source": "model",
   "lang": "en",
   "safety_issues": []
 }

@@ -50,7 +50,7 @@ python -m enfold "Your parcel is on hold, pay Rs 25 at ..." --lang hi,en
 ```
 Outputs go to `output/<run>/<lang>/`.
 
-**Regenerate the samples:** `python scripts/make_sample_inputs.py`, then `python scripts/make_samples.py`.
+**Regenerate the samples:** `python scripts/make_sample_inputs.py` (creates the screenshot and voice-note inputs), then `python scripts/make_samples.py --force`.
 
 ### AI engine
 `enfold/llm.py` uses whichever key is in `.env`:
@@ -59,7 +59,7 @@ Outputs go to `output/<run>/<lang>/`.
 |---|---|---|---|
 | `ANTHROPIC_API_KEY` (Claude) | ✅ | ✅ | – |
 | `GEMINI_API_KEY` | ✅ | ✅ | ✅ |
-| `GROQ_API_KEY` | ✅ | ✅ | ✅ (Whisper) |
+| `GROQ_API_KEY` | ✅ gpt-oss-120b | ✅ qwen3.8 | ✅ Whisper large-v3 |
 | *none* | ✅ curated EN + HI, keyword classifier | – | – |
 
 The voiceover uses Microsoft Edge neural voices (`edge-tts`, no key needed). The video is encoded with the ffmpeg build that ships inside `imageio-ffmpeg`.
@@ -81,7 +81,7 @@ URL       article text    links → hxxp[.]    actions            lines         
 |---|---|
 | `enfold/extract.py` | Reads each input type: screenshot (vision model + QR decode), audio (Whisper or Gemini), URL (article text) |
 | `enfold/redact.py` | Removes personal details with regex rules (phone, UPI, card/Aadhaar, account, IFSC, PAN, email, names) and defangs links. Detects and blurs QR codes and faces with OpenCV. Runs a final check on generated text |
-| `enfold/analyze.py` | Structured analysis (JSON schema), then localized scripts for each language and audience. Falls back to curated text |
+| `enfold/analyze.py` | Structured analysis (JSON schema) grounded in the vetted scam list, then localized scripts for each language and audience. Falls back to curated text |
 | `enfold/knowledge.py` | 11 scam types with reviewed English and Hindi warning signs and actions |
 | `enfold/render.py` + `templates/` | HTML/CSS layouts drawn by headless Chromium with bundled Noto fonts |
 | `enfold/reel.py` | Plans the scenes, voices each one, cuts captions, encodes with ffmpeg |
@@ -113,12 +113,14 @@ URL       article text    links → hxxp[.]    actions            lines         
 
 `samples/<input>/` holds the outputs for each input, with one folder per language plus `report.json` (what was understood and removed):
 
-| Input | Kind | Scam found |
-|---|---|---|
-| `01_sms_kyc.txt` | SMS text | Fake bank KYC update |
-| `02_whatsapp_job_offer.txt` | WhatsApp text | Fake job / task scam |
-| `03_advisory_digital_arrest.txt` | Advisory text | "Digital arrest" |
-| `04_screenshot_qr_cashback.png` | Screenshot with QR code | UPI / QR scam *(needs an API key)* |
-| `05_voice_note_electricity.mp3` | Voice note (Hindi) | Fake electricity bill *(needs a Groq or Gemini key)* |
+| Input | Kind | Scam found | Languages · audience | Removed automatically |
+|---|---|---|---|---|
+| `01_sms_kyc.txt` | SMS text | Fake bank KYC update | Hindi, English · family | 1 link, 1 phone number, name |
+| `02_whatsapp_job_offer.txt` | WhatsApp text | Fake job / task scam | Hindi, English · youth | UPI ID, phone number, name |
+| `03_advisory_digital_arrest.txt` | Advisory text | "Digital arrest" | Hindi, English, **Tamil** · elders | – |
+| `04_screenshot_qr_cashback.png` | **Screenshot with QR code** | UPI / QR scam | Hindi, English · shopkeepers | 2 phone numbers; QR decoded, defanged and blurred |
+| `05_voice_note_electricity.mp3` | **Hindi voice note** | Fake electricity bill | Hindi, English, **Bengali** · family | phone number spoken in the call |
+
+These samples were generated with the Groq engine (`openai/gpt-oss-120b` for text, `qwen/qwen3.8-27b` for screenshots, `whisper-large-v3` for audio). Run `python scripts/make_samples.py --force` to regenerate them, or run `python scripts/rerender.py samples/*` to redraw them from the saved scripts without any AI call.
 
 Every output carries the name **EnfoldAI**.

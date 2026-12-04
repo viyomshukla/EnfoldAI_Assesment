@@ -25,6 +25,8 @@ has_key = llm.available()
 audio_ok = any(p in ("groq", "gemini") for p in llm.providers())
 for fname, langs, audience in JOBS:
     src = ROOT / "inputs" / fname
+    if (ROOT / "samples" / src.stem / "report.json").exists() and "--force" not in sys.argv:
+        print(f"done already: {fname} (use --force to redo)"); continue
     if src.suffix == ".png" and not has_key:
         print(f"skip {fname}: screenshots need an API key"); continue
     if src.suffix == ".mp3" and not audio_ok:

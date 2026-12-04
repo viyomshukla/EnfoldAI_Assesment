@@ -1,40 +1,40 @@
 {
-  "scam_name": "Fake bank KYC update",
-  "headline": "Your bank never blocks accounts over SMS",
+  "scam_name": "Fake KYC Update Scam",
+  "headline": "Don't fall for fake KYC alerts",
   "hook_spoken": "Your bank never blocks accounts over SMS",
-  "lure_excerpt": "Your account will be blocked today. Update KYC now.",
+  "lure_excerpt": "Your account will be blocked, update PAN now",
   "signs": [
     {
       "icon": "clock",
       "short": "Threat: account blocked today",
-      "spoken": "Warning sign: Threat, account blocked today"
+      "spoken": "They say your account will be blocked today"
     },
     {
       "icon": "link",
-      "short": "A link to 'update KYC'",
-      "spoken": "Warning sign: A link to 'update KYC'"
+      "short": "Link asks to update KYC",
+      "spoken": "Message contains a link to update KYC immediately"
     },
     {
       "icon": "lock",
-      "short": "Asks for OTP, PIN or card number",
-      "spoken": "Warning sign: Asks for OTP, PIN or card number"
+      "short": "Asks for OTP or PIN",
+      "spoken": "They request your OTP, PIN or card details"
     }
   ],
   "actions": [
     {
       "icon": "stop",
-      "short": "Don't click. Visit your branch or official app",
-      "spoken": "Don't click. Visit your branch or official app"
+      "short": "Do not click the link",
+      "spoken": "Never click the link, go to official app"
     },
     {
       "icon": "lock",
-      "short": "Never share OTP or PIN with anyone",
-      "spoken": "Never share OTP or PIN with anyone"
+      "short": "Never share OTP or PIN",
+      "spoken": "Never share OTP, PIN or card info with anyone"
     }
   ],
-  "share_text": "SCAM ALERT: Your bank never blocks accounts over SMS. Call 1930 · cybercrime.gov.in",
-  "alt_text": "SCAM ALERT — Your bank never blocks accounts over SMS. Threat: account blocked today; A link to 'update KYC'; Asks for OTP, PIN or card number. Call 1930",
-  "source": "curated",
+  "share_text": "Beware fake KYC messages that threaten account block. Do not click links or share OTP. Report at cybercrime.gov.in. Helpline 1930",
+  "alt_text": "Poster warns about fake KYC update scams, shows red flags and safe steps.",
+  "source": "model",
   "lang": "en",
   "safety_issues": []
 }

@@ -69,14 +69,24 @@ CONTENT_SCHEMA = {
 def analyze(clean_text: str, input_kind: str) -> dict:
     if not llm.available():
         return _analyze_offline(clean_text)
+    reference = "\n".join(f"- {sid}: hook '{v['en']['hook']}'; signs: " + "; ".join(t for _, t in v['en']['signs'])
+                          for sid, v in SCAMS.items())
     prompt = (
         f"Input type: {input_kind}. The text below has personal details already masked.\n"
-        "Work out: the scam type (pick the closest from the enum), a plain scam name, a one-sentence summary, "
-        "the channel, the HOOK (the single fact that exposes the scam, max 9 words, e.g. 'Police never arrest "
-        "anyone on a video call'), a lure_excerpt (the bait as the victim sees it, max 10 words, details masked), "
-        "2 to 4 warning signs (max 8 words each, about recognising, not doing), who it targets (no stereotypes), "
-        "2 to 3 actions (max 8 words each; reporting only to 1930 / cybercrime.gov.in / Chakshu), and any person "
-        "names that appear (to be masked). Write in English.\n\n---\n" + clean_text[:12000]
+        "Work out:\n"
+        "- scam_type: the closest type from the enum (if the input describes a scam, classify the scam it describes).\n"
+        "- scam_name: plain name, max 5 words. summary: one sentence.\n"
+        "- hook: ONE true rule that exposes this scam, max 9 words, e.g. 'Police never arrest anyone on a video "
+        "call', 'To receive money you never enter your PIN'.\n"
+        "- lure_excerpt: the bait as the victim sees it, max 10 words, details masked, no brand names.\n"
+        "- warning_signs: 3 red flags a person can SPOT in this message or call (what the scammer says or asks "
+        "for), max 8 words each. Not advice, not 'how to' steps.\n"
+        "- targets: who it is aimed at, without stereotypes.\n"
+        "- actions: 2 short instructions, max 8 words each (e.g. hang up, don't click, never share OTP/PIN, "
+        "verify on the official app). Reporting only via 1930, cybercrime.gov.in or Chakshu.\n"
+        "- person_names_seen: any person names in the text.\n"
+        "Vetted reference per scam type (prefer this wording when it fits the input; make it specific when the "
+        "input shows something more concrete):\n" + reference + "\n\nWrite in English.\n---\n" + clean_text[:12000]
     )
     a = llm.chat_json(SYSTEM, prompt, ANALYSIS_SCHEMA)
     a["warning_signs"] = a["warning_signs"][:4] or _curated_items(a["scam_type"], "signs")
@@ -121,11 +131,14 @@ def write_content(analysis: dict, lang: str, audience: str = "family") -> dict:
 def _content_model(a: dict, lang: str, audience: str) -> dict:
     L = LANGUAGES[lang]
     facts = {k: a[k] for k in ("scam_name", "hook", "lure_excerpt", "warning_signs", "targets", "actions")}
+    ref = SCAMS[a["scam_type"]].get(lang) or SCAMS[a["scam_type"]]["en"]
     prompt = (
         f"Write warning content in {L['name']} ({L['native']}), in its own script, for this audience: "
         f"{AUDIENCES.get(audience, AUDIENCES['family'])}\n"
         "Use everyday spoken words, not formal or literary ones; common English words like OTP, PIN, UPI, link, "
-        "app, KYC may stay in Latin letters. Keep the numbers 1930 in digits.\n"
+        "app, KYC may stay in Latin letters. Write the helpline as 1930 in Latin digits, never native digits.\n"
+        "Translate the MEANING naturally, as a local person would say it, not word for word. Signs are red flags "
+        "the person can spot; actions are simple instructions.\n"
         "Fields:\n- scam_name: max 5 words.\n- headline: the hook, max 8 words, punchy.\n"
         "- hook_spoken: first line of a voiceover, said in under 3 seconds, max 10 words.\n"
         "- lure_excerpt: the bait as a short chat message, max 10 words, no real names/numbers/links/brands.\n"
@@ -134,7 +147,7 @@ def _content_model(a: dict, lang: str, audience: str) -> dict:
         "- share_text: a WhatsApp forward of max 30 words, ending with 'Helpline 1930'. No links except "
         "cybercrime.gov.in.\n- alt_text: one sentence describing the poster for screen readers.\n"
         "Pick icons from the enum. No victim-blaming, no stereotypes, no real brands.\n\nFacts (English):\n"
-        + str(facts)
+        + str(facts) + "\n\nVetted wording for this scam type (reuse where it fits):\n" + str(ref)
     )
     c = llm.chat_json(SYSTEM, prompt, CONTENT_SCHEMA)
     c["signs"] = c["signs"][:4]

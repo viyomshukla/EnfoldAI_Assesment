@@ -22,8 +22,8 @@ load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 CLAUDE_MODEL = os.getenv("ENFOLD_CLAUDE_MODEL", "claude-opus-5-5")
 GEMINI_MODEL = os.getenv("ENFOLD_GEMINI_MODEL", "gemini-2.5-flash")
-GROQ_MODEL = os.getenv("ENFOLD_GROQ_MODEL", "llama-3.3-70b-versatile")
-GROQ_VISION = os.getenv("ENFOLD_GROQ_VISION_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct")
+GROQ_MODEL = os.getenv("ENFOLD_GROQ_MODEL", "openai/gpt-oss-120b")
+GROQ_VISION = os.getenv("ENFOLD_GROQ_VISION_MODEL", "qwen/qwen3.8-27b")
 GROQ_STT = os.getenv("ENFOLD_GROQ_STT_MODEL", "whisper-large-v3")
 
 
@@ -54,16 +54,30 @@ def _image_part(path: str):
 
 
 # ---------------------------------------------------------------- text / JSON
+def _with_retry(fn, *args, attempts: int = 6):
+    """Retry on rate limits (free tiers have small per-minute token budgets) and malformed JSON."""
+    import time
+
+    for i in range(attempts):
+        try:
+            return fn(*args)
+        except Exception as e:
+            msg = str(e)
+            limited = "429" in msg or "rate" in msg.lower()
+            bad_json = isinstance(e, (json.JSONDecodeError, KeyError))
+            if i == attempts - 1 or not (limited or bad_json):
+                raise
+            m = re.search(r"try again in ([\d.]+)(ms|s)", msg)
+            wait = (float(m.group(1)) / (1000 if m.group(2) == "ms" else 1)) if m else 2 ** i
+            time.sleep(min(wait + 0.5, 30))
+
+
 def chat_json(system: str, prompt: str, schema: dict, image: str | None = None) -> dict:
     last_err = None
     for p in providers():
+        fn = {"anthropic": _claude_json, "gemini": _gemini_json, "groq": _groq_json}[p]
         try:
-            if p == "anthropic":
-                return _claude_json(system, prompt, schema, image)
-            if p == "gemini":
-                return _gemini_json(system, prompt, schema, image)
-            if p == "groq":
-                return _groq_json(system, prompt, schema, image)
+            return _with_retry(fn, system, prompt, schema, image)
         except Exception as e:  # try the next configured provider
             last_err = e
     raise RuntimeError(f"No model could answer: {last_err}")

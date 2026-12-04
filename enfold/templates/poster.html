@@ -20,7 +20,7 @@
 .do svg { width: calc(var(--u) * 8.5); height: calc(var(--u) * 8.5); flex: none; color: var(--yellow); }
 .main { flex: 1; min-height: 0; overflow: hidden; padding-bottom: calc(var(--u) * 2); }
 .footer .n1930 { font-size: calc(var(--u) * 13); }
-.helplines { font-size: calc(var(--u) * 3.1); white-space: nowrap; }
+.helplines { font-size: calc(var(--u) * 3.1); white-space: nowrap; flex: 1; min-width: 0; overflow: hidden; }
 .v-phone .hero h1 { font-size: calc(var(--u) * 6.4); }
 .footer { padding-top: calc(var(--u) * 2.6); padding-bottom: calc(var(--u) * 2.6); }
 .v-a4 .hero { padding-top: calc(var(--u) * 7); }
@@ -46,7 +46,7 @@
   </div>
   <div class="footer">
     <div class="n1930">1930</div>
-    <div class="helplines">
+    <div class="helplines fit">
       <b>{{ ui.call }}</b>
       <span>{{ ui.report }}: <b>cybercrime.gov.in</b></span>
       <span class="small">{{ ui.chakshu_short }} · sancharsaathi.gov.in</span>

@@ -1,0 +1,40 @@
+{
+  "scam_name": "UPI QR cashback scam",
+  "headline": "Don’t give PIN for cash",
+  "hook_spoken": "No PIN needed to get money",
+  "lure_excerpt": "Win ₹2,000 cashback, scan QR now",
+  "signs": [
+    {
+      "icon": "qr",
+      "short": "Scan QR for cash",
+      "spoken": "They ask you to scan a QR code to claim money"
+    },
+    {
+      "icon": "lock",
+      "short": "Ask for UPI PIN",
+      "spoken": "They ask you to enter your UPI PIN to receive the cash"
+    },
+    {
+      "icon": "clock",
+      "short": "Limited time offer",
+      "spoken": "The offer says it will expire in a few minutes"
+    }
+  ],
+  "actions": [
+    {
+      "icon": "stop",
+      "short": "Never share PIN",
+      "spoken": "Never share your UPI PIN or scan unknown QR codes"
+    },
+    {
+      "icon": "shield",
+      "short": "Report to 1930",
+      "spoken": "Report any such request to helpline 1930 or cybercrime.gov.in"
+    }
+  ],
+  "share_text": "If someone asks you to scan a QR and give your UPI PIN for cashback, ignore it and report to cybercrime.gov.in. Helpline 1930",
+  "alt_text": "Poster warns shop owners not to scan QR codes or share UPI PIN for cashback offers, and to report scams to helpline 1930.",
+  "source": "model",
+  "lang": "en",
+  "safety_issues": []
+}

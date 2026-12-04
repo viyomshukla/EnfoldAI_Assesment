@@ -1,0 +1,125 @@
+{
+  "brand": "EnfoldAI",
+  "input_kind": "audio",
+  "engine": "groq",
+  "audience": "family",
+  "languages": [
+    "hi",
+    "en",
+    "bn"
+  ],
+  "redacted_input": " नमस्ते, मैं बिजली विभाग से बोल रहा हूँ. आपका पिछले महीने का बिल अपडेट नहीं हुआ है, इसलिए आज रात साढे नौ बजे आपकी बिजली काट दी जाएगी. अगर कनेक्शन बचाना है, तो अभी मेरे परस्णल नमबर [number hidden] पर कॉल करें झाल",
+  "redaction_counts": {
+    "phone": 1
+  },
+  "image_scan": null,
+  "analysis": {
+    "is_scam_related": true,
+    "scam_type": "electricity_bill",
+    "scam_name": "Fake electricity bill threat",
+    "summary": "A caller pretends to be from the electricity department, threatening to cut power unless you call a personal number.",
+    "channel": "call",
+    "hook": "The power office won't cut your line by SMS",
+    "lure_excerpt": "Your bill unpaid, power will be cut tonight",
+    "warning_signs": [
+      {
+        "icon": "bolt",
+        "text": "Threat of power cut tonight"
+      },
+      {
+        "icon": "phone",
+        "text": "Caller uses personal mobile number"
+      },
+      {
+        "icon": "clock",
+        "text": "Urgent action demanded immediately"
+      }
+    ],
+    "targets": "Anyone with an unpaid electricity bill",
+    "actions": [
+      {
+        "icon": "stop",
+        "text": "Hang up, do not call back"
+      },
+      {
+        "icon": "shield",
+        "text": "Report scam via 1930 or cybercrime"
+      }
+    ],
+    "source": "model"
+  },
+  "safety_issues": {
+    "hi": [],
+    "en": [],
+    "bn": []
+  },
+  "files": {
+    "hi": {
+      "poster": [
+        "poster_phone.jpg",
+        "poster_A4.pdf",
+        "poster_A4.png",
+        "poster_bw_check.jpg"
+      ],
+      "carousel": [
+        "carousel_01.jpg",
+        "carousel_02.jpg",
+        "carousel_03.jpg",
+        "carousel_04.jpg",
+        "carousel_05.jpg",
+        "carousel_06.jpg",
+        "carousel_07.jpg",
+        "carousel.pdf"
+      ],
+      "reel": {
+        "file": "reel.mp4",
+        "seconds": 32.4
+      }
+    },
+    "en": {
+      "poster": [
+        "poster_phone.jpg",
+        "poster_A4.pdf",
+        "poster_A4.png",
+        "poster_bw_check.jpg"
+      ],
+      "carousel": [
+        "carousel_01.jpg",
+        "carousel_02.jpg",
+        "carousel_03.jpg",
+        "carousel_04.jpg",
+        "carousel_05.jpg",
+        "carousel_06.jpg",
+        "carousel_07.jpg",
+        "carousel.pdf"
+      ],
+      "reel": {
+        "file": "reel.mp4",
+        "seconds": 31.2
+      }
+    },
+    "bn": {
+      "poster": [
+        "poster_phone.jpg",
+        "poster_A4.pdf",
+        "poster_A4.png",
+        "poster_bw_check.jpg"
+      ],
+      "carousel": [
+        "carousel_01.jpg",
+        "carousel_02.jpg",
+        "carousel_03.jpg",
+        "carousel_04.jpg",
+        "carousel_05.jpg",
+        "carousel_06.jpg",
+        "carousel_07.jpg",
+        "carousel.pdf"
+      ],
+      "reel": {
+        "file": "reel.mp4",
+        "seconds": 29.4
+      }
+    }
+  },
+  "seconds_total": 72.3
+}

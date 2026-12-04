@@ -1,11 +1,12 @@
 {
   "brand": "EnfoldAI",
   "input_kind": "text",
-  "engine": "offline (curated knowledge base)",
-  "audience": "family",
+  "engine": "groq",
+  "audience": "elders",
   "languages": [
     "hi",
-    "en"
+    "en",
+    "ta"
   ],
   "redacted_input": "PUBLIC ADVISORY (sample written for EnfoldAI demo): Beware of \"Digital Arrest\" calls.\nCitizens are receiving video calls from people posing as officers of the CBI, Narcotics Bureau, Customs or state police. The callers say a parcel in the victim's name contained drugs or fake passports, or that the victim's Aadhaar was used for money laundering. Victims are told they are under \"digital arrest\", must stay on the video call, must not tell family members, and must transfer money to a \"verification account\" to clear their name. The callers often wear uniforms and show fake ID cards and court documents.\nThere is no such thing as \"digital arrest\" in Indian law. No police or investigation agency will ask you to transfer money or keep you on a video call. If you receive such a call, disconnect, inform your family and report it immediately on the National Cyber Crime Helpline 1930 or at cybercrime.gov.in. Suspected fraud calls can also be reported on Chakshu at sancharsaathi.gov.in.\n",
   "redaction_counts": {},
@@ -13,41 +14,42 @@
   "analysis": {
     "is_scam_related": true,
     "scam_type": "digital_arrest",
-    "scam_name": "'Digital arrest' scam",
-    "summary": "Looks like a 'digital arrest' scam (offline keyword match).",
-    "channel": "other",
+    "scam_name": "Digital Arrest Scam",
+    "summary": "Scammers pose as police, keep victims on video calls and demand money to clear a fake arrest.",
+    "channel": "call",
     "hook": "Police never arrest anyone on a video call",
-    "lure_excerpt": "This is CBI. A case is filed in your name.",
+    "lure_excerpt": "You are under digital arrest, pay to clear name",
     "warning_signs": [
       {
         "icon": "badge",
-        "text": "Caller claims to be police, CBI or customs"
+        "text": "Caller claims to be police"
       },
       {
         "icon": "video",
-        "text": "Keeps you on a video call for hours"
+        "text": "Keeps you on a video call"
       },
       {
         "icon": "money",
-        "text": "Demands money to 'clear your name'"
+        "text": "Demands money to clear name"
       }
     ],
-    "targets": "Anyone with a phone",
+    "targets": "any adult using phone services",
     "actions": [
       {
-        "icon": "phone",
-        "text": "Hang up. Tell your family right away"
+        "icon": "stop",
+        "text": "Hang up immediately"
       },
       {
-        "icon": "stop",
-        "text": "No real agency asks you to transfer money"
+        "icon": "shield",
+        "text": "Report to 1930 or cybercrime.gov.in"
       }
     ],
-    "source": "offline"
+    "source": "model"
   },
   "safety_issues": {
     "hi": [],
-    "en": []
+    "en": [],
+    "ta": []
   },
   "files": {
     "hi": {
@@ -69,7 +71,7 @@
       ],
       "reel": {
         "file": "reel.mp4",
-        "seconds": 33.5
+        "seconds": 31.0
       }
     },
     "en": {
@@ -91,9 +93,31 @@
       ],
       "reel": {
         "file": "reel.mp4",
-        "seconds": 31.1
+        "seconds": 26.6
+      }
+    },
+    "ta": {
+      "poster": [
+        "poster_phone.jpg",
+        "poster_A4.pdf",
+        "poster_A4.png",
+        "poster_bw_check.jpg"
+      ],
+      "carousel": [
+        "carousel_01.jpg",
+        "carousel_02.jpg",
+        "carousel_03.jpg",
+        "carousel_04.jpg",
+        "carousel_05.jpg",
+        "carousel_06.jpg",
+        "carousel_07.jpg",
+        "carousel.pdf"
+      ],
+      "reel": {
+        "file": "reel.mp4",
+        "seconds": 30.5
       }
     }
   },
-  "seconds_total": 18.9
+  "seconds_total": 99.9
 }

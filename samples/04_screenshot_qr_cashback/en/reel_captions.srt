@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:03,010
+No PIN needed to get money
+
+2
+00:00:03,010 --> 00:00:05,065
+They ask you to scan a
+
+3
+00:00:05,065 --> 00:00:07,120
+QR code to claim money
+
+4
+00:00:07,120 --> 00:00:09,431
+They ask you to enter your
+
+5
+00:00:09,431 --> 00:00:11,830
+UPI PIN to receive the cash
+
+6
+00:00:11,830 --> 00:00:13,820
+The offer says it will
+
+7
+00:00:13,820 --> 00:00:15,900
+expire in a few minutes
+
+8
+00:00:15,900 --> 00:00:18,365
+Never share your UPI PIN
+
+9
+00:00:18,365 --> 00:00:20,830
+or scan unknown QR codes
+
+10
+00:00:20,830 --> 00:00:23,856
+Lost money? Call 1930 right
+
+11
+00:00:23,856 --> 00:00:27,219
+away, and report at cybercrime
+
+12
+00:00:27,219 --> 00:00:28,900
+dot gov dot in.

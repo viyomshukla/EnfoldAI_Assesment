@@ -1,0 +1,40 @@
+{
+  "scam_name": "UPI QR कैशबैक धोखा",
+  "headline": "PIN मत डालो, धोखा है",
+  "hook_spoken": "पैसे पाने के लिए PIN कभी नहीं डालें",
+  "lure_excerpt": "₹2,000 कैशबैक, QR स्कैन करो",
+  "signs": [
+    {
+      "icon": "qr",
+      "short": "QR स्कैन करके पैसे मिलेंगे",
+      "spoken": "धोखेबाज कहेंगे QR स्कैन करके पैसा मिलेगा"
+    },
+    {
+      "icon": "lock",
+      "short": "UPI PIN माँगा गया",
+      "spoken": "वे आपका UPI PIN माँगेंगे, मत दें"
+    },
+    {
+      "icon": "clock",
+      "short": "ऑफ़र 30 मिनट में ख़त्म",
+      "spoken": "ऑफ़र 30 मिनट में खत्म होने का दबाव बनाते हैं"
+    }
+  ],
+  "actions": [
+    {
+      "icon": "stop",
+      "short": "QR स्कैन या PIN न दें",
+      "spoken": "किसी भी QR को स्कैन न करें और PIN कभी न दें"
+    },
+    {
+      "icon": "shield",
+      "short": "1930 पर रिपोर्ट करें",
+      "spoken": "धोखा की सूचना 1930 या cybercrime.gov.in पर दें"
+    }
+  ],
+  "share_text": "किसी भी QR को स्कैन करके PIN न दें, यह धोखा है। रिपोर्ट करें cybercrime.gov.in पर। Helpline 1930",
+  "alt_text": "यह पोस्टर QR स्कैन और UPI PIN न देने की चेतावनी देता है, साथ में रिपोर्ट करने का नंबर दिखाता है।",
+  "source": "model",
+  "lang": "hi",
+  "safety_issues": []
+}

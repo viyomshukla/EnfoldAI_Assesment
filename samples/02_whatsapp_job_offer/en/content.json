@@ -1,40 +1,40 @@
 {
-  "scam_name": "Fake job / task scam",
-  "headline": "Easy money for 'likes' is a trap",
-  "hook_spoken": "Easy money for 'likes' is a trap",
-  "lure_excerpt": "Earn ₹5,000 daily. Just like videos from home.",
+  "scam_name": "Fake work-from-home job",
+  "headline": "Earn fast cash? Think again!",
+  "hook_spoken": "Quick money from likes? It's a trap!",
+  "lure_excerpt": "Earn ₹3,000‑₹8,000 daily for simple tasks",
   "signs": [
     {
-      "icon": "money",
-      "short": "Pays small amounts first to win trust",
-      "spoken": "Warning sign: Pays small amounts first to win trust"
-    },
-    {
-      "icon": "chart",
-      "short": "Asks you to 'invest' for bigger tasks",
-      "spoken": "Warning sign: Asks you to 'invest' for bigger tasks"
-    },
-    {
       "icon": "briefcase",
-      "short": "Job offer with no interview",
-      "spoken": "Warning sign: Job offer with no interview"
+      "short": "No interview, no experience needed",
+      "spoken": "They promise a job without any interview or experience."
+    },
+    {
+      "icon": "money",
+      "short": "Earn thousands daily, unrealistic",
+      "spoken": "Earning thousands every day from simple clicks is too good to be true."
+    },
+    {
+      "icon": "chat",
+      "short": "Ask for UPI before work",
+      "spoken": "They ask your UPI ID before you even start any task."
     }
   ],
   "actions": [
     {
       "icon": "stop",
-      "short": "Real jobs never ask you to pay",
-      "spoken": "Real jobs never ask you to pay"
+      "short": "Never share UPI details",
+      "spoken": "Never give your UPI or bank info to unknown offers."
     },
     {
-      "icon": "phone",
-      "short": "Stop chatting and block the contact",
-      "spoken": "Stop chatting and block the contact"
+      "icon": "shield",
+      "short": "Report to 1930",
+      "spoken": "Report the scam to helpline 1930 or cybercrime.gov.in."
     }
   ],
-  "share_text": "SCAM ALERT: Easy money for 'likes' is a trap. Call 1930 · cybercrime.gov.in",
-  "alt_text": "SCAM ALERT — Easy money for 'likes' is a trap. Pays small amounts first to win trust; Asks you to 'invest' for bigger tasks; Job offer with no interview. Call 1930",
-  "source": "curated",
+  "share_text": "Don't fall for fake work‑from‑home offers promising ₹5k daily. They’ll ask your UPI. Block them and report at cybercrime.gov.in. Helpline 1930",
+  "alt_text": "Poster warns students about fake work‑from‑home job scams, showing red flags and steps to block and report.",
+  "source": "model",
   "lang": "en",
   "safety_issues": []
 }
