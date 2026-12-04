@@ -58,8 +58,26 @@ def defang(url: str) -> str:
 
 
 def _is_official(url: str) -> bool:
-    low = url.lower()
-    return any(d in low for d in OFFICIAL_DOMAINS)
+    from urllib.parse import urlsplit
+
+    try:
+        url = url.strip().rstrip(".,);]")
+
+        if "://" not in url:
+            url = "https://" + url
+
+        parsed = urlsplit(url)
+
+        return (
+            parsed.scheme == "https"
+            and parsed.hostname in OFFICIAL_DOMAINS
+            and parsed.username is None
+            and parsed.password is None
+            and parsed.port in (None, 443)
+        )
+
+    except ValueError:
+        return False
 
 
 def redact_text(text: str, extra_names: list[str] | None = None, keep_official: bool = True) -> tuple[str, dict]:
