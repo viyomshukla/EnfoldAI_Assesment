@@ -177,9 +177,11 @@ def _final_check(c: dict, a: dict, lang: str) -> dict:
 
     def clean(s: str) -> str:
         out, _ = redact_text(s, names)
-        if leaks(out):
-            issues.append(s)
-        return out
+    detected_issues = leaks(out)
+
+    if detected_issues:
+       issues.extend(detected_issues)
+       return out
 
     for k in ("scam_name", "headline", "hook_spoken", "lure_excerpt", "share_text", "alt_text"):
         c[k] = clean(c[k])

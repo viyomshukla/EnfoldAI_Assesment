@@ -43,6 +43,20 @@ def run(source: str, langs=("hi", "en"), formats=FORMATS, audience: str = "famil
 
     log(f"4/5 Writing scripts in {', '.join(LANGUAGES[l]['name'] for l in langs)} for '{audience}'…")
     contents = write_all(analysis, langs, audience)
+        # Safety validation before rendering
+    unsafe_content = {
+        lang: content["safety_issues"]
+        for lang, content in contents.items()
+        if content.get("safety_issues")
+    }
+
+    if unsafe_content:
+        raise ValueError(
+            "Safety validation failed. "
+            "Unsafe content has been blocked."
+        )
+
+    log("Safety validation passed.")
 
     log("5/5 Rendering " + ", ".join(formats) + "…")
     files: dict[str, dict] = {}
