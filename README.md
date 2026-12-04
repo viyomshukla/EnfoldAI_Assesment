@@ -8,7 +8,7 @@
 <img src="samples/04_screenshot_qr_cashback/hi/carousel_02.jpg" width="200">
 <img src="samples/06_victim_story_loan_app/te/poster_phone.jpg" width="200">
 </p>
-<p align="center"><b>Browse every output: <a href="samples/README.md">samples gallery</a></b></p>
+<p align="center"><b>Browse every output: <a href="samples/README.md">samples gallery</a> · Watch the <a href="demo/enfoldai_demo.mp4">90-second demo video</a></b></p>
 
 Nothing is edited by hand. One input produces every output in under a minute.
 
@@ -57,6 +57,8 @@ python -m enfold "https://example.org/advisory-article" --lang hi
 python -m enfold "Your parcel is on hold, pay Rs 25 at ..." --lang hi,en
 ```
 Outputs go to `output/<run>/<lang>/`.
+
+**Demo video:** [`demo/enfoldai_demo.mp4`](demo/enfoldai_demo.mp4) was recorded automatically by `scripts/record_demo.py`, which drives the real web app in a headless browser: a pasted SMS, then a QR-code screenshot.
 
 **Regenerate the samples:** `python scripts/make_sample_inputs.py` (creates the screenshot and voice-note inputs), then `python scripts/make_samples.py --force`.
 
