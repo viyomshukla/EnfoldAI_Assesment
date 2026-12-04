@@ -25,7 +25,7 @@ Nothing is edited by hand. One input produces every output in under a minute.
 **Inputs (5 types):** typed text (SMS, WhatsApp message, job offer, victim's story), a **screenshot** (chat, fake website, QR code), a **call recording or WhatsApp voice note**, a text file, and a **news or advisory link**.
 The studio works out the **scam type** (from a fixed list of 11), the **hook**, **2–4 warning signs**, **who it targets** and **what to do**.
 
-**Languages (9):** English, Hindi, Tamil, Bengali, Marathi, Telugu, Kannada, Gujarati and Malayalam, each with its own native voice and font. English and Hindi also work fully offline from a reviewed knowledge base.
+**Languages (9):** English, hHindi, Tamil, Bengali, Marathi, Telugu, Kannada, Gujarati and Malayalam, each with its own native voice and font. English and Hindi also work fully offline from a reviewed knowledge base.
 **Audiences:** family, elders, youth, shopkeepers. The tone and examples change with the audience (needs an AI key). The **elders** version also changes the design: text starts 15% larger, the poster shows 2 warning signs instead of 3, reel captions are bigger and the voice is slower. Compare `samples/01_sms_kyc` with `samples/07_sms_kyc_for_elders`.
 **Sharing:** in the web app, **📤 Share** opens the phone's share sheet with the actual image or video file (Web Share API), and **💬 WhatsApp** opens a ready-made forward. Every output folder also contains `share_text.txt` and `alt_text.txt`.
 
