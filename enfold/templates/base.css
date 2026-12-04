@@ -2,6 +2,10 @@
 @font-face { font-family: "EnfoldDeva"; src: url("{{ fonts }}/NotoSansDevanagari.ttf"); font-weight: 100 900; }
 @font-face { font-family: "EnfoldTamil"; src: url("{{ fonts }}/NotoSansTamil.ttf"); font-weight: 100 900; }
 @font-face { font-family: "EnfoldBeng"; src: url("{{ fonts }}/NotoSansBengali.ttf"); font-weight: 100 900; }
+@font-face { font-family: "EnfoldTelugu"; src: url("{{ fonts }}/NotoSansTelugu.ttf"); font-weight: 100 900; }
+@font-face { font-family: "EnfoldKannada"; src: url("{{ fonts }}/NotoSansKannada.ttf"); font-weight: 100 900; }
+@font-face { font-family: "EnfoldGujarati"; src: url("{{ fonts }}/NotoSansGujarati.ttf"); font-weight: 100 900; }
+@font-face { font-family: "EnfoldMalayalam"; src: url("{{ fonts }}/NotoSansMalayalam.ttf"); font-weight: 100 900; }
 
 :root {
   --yellow: #FFD21F; --black: #111111; --white: #FFFFFF; --grey: #F2F2F2;
@@ -10,7 +14,8 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: {{ w }}px; height: {{ h }}px; overflow: hidden; }
 body {
-  font-family: "EnfoldSans", "EnfoldDeva", "EnfoldTamil", "EnfoldBeng", sans-serif;
+  font-family: "EnfoldSans", "EnfoldDeva", "EnfoldTamil", "EnfoldBeng", "EnfoldTelugu", "EnfoldKannada",
+    "EnfoldGujarati", "EnfoldMalayalam", sans-serif;
   color: var(--black); background: var(--yellow);
   -webkit-font-smoothing: antialiased; line-height: 1.25;
 }

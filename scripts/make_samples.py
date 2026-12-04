@@ -19,6 +19,7 @@ JOBS = [
     ("03_advisory_digital_arrest.txt",     ["hi", "en", "ta"], "elders"),
     ("04_screenshot_qr_cashback.png",      ["hi", "en"],       "shopkeepers"),
     ("05_voice_note_electricity.mp3",      ["hi", "en", "bn"], "family"),
+    ("06_victim_story_loan_app.txt",       ["hi", "en", "mr", "te", "kn", "gu", "ml"], "family"),
 ]
 
 has_key = llm.available()

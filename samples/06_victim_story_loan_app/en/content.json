@@ -1,0 +1,40 @@
+{
+  "scam_name": "Fake instant loan app",
+  "headline": "Quick loan offers may be traps",
+  "hook_spoken": "Beware, instant loan apps can steal your contacts",
+  "lure_excerpt": "Instant loan, no docs, money in 5 minutes",
+  "signs": [
+    {
+      "icon": "clock",
+      "short": "Loan in minutes, no docs",
+      "spoken": "They promise money fast without any documents"
+    },
+    {
+      "icon": "app",
+      "short": "App asks contacts, photos",
+      "spoken": "The app wants access to your contacts and photos"
+    },
+    {
+      "icon": "warning",
+      "short": "Harassment calls for repayment",
+      "spoken": "You may get threatening calls demanding quick repayment"
+    }
+  ],
+  "actions": [
+    {
+      "icon": "shield",
+      "short": "Report to 1930, uninstall app",
+      "spoken": "Call 1930 right away and delete the app"
+    },
+    {
+      "icon": "phone",
+      "short": "Never share OTP or PIN",
+      "spoken": "Never give anyone your OTP, PIN or password"
+    }
+  ],
+  "share_text": "Fake instant loan apps promise money fast but steal your contacts and harass you. Delete the app and report to cybercrime.gov.in. Helpline 1930",
+  "alt_text": "Poster warns about fake instant loan apps that ask for contacts, promise quick money, and threaten callers, with steps to report and not share OTP.",
+  "source": "model",
+  "lang": "en",
+  "safety_issues": []
+}

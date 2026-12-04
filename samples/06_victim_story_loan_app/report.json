@@ -1,0 +1,219 @@
+{
+  "brand": "EnfoldAI",
+  "input_kind": "text",
+  "engine": "groq",
+  "audience": "family",
+  "languages": [
+    "hi",
+    "en",
+    "mr",
+    "te",
+    "kn",
+    "gu",
+    "ml"
+  ],
+  "redacted_input": "VICTIM'S STORY (invented for the EnfoldAI demo; not a real person)\nLast month my neighbour needed ₹10,000 for her son's school fees. She saw an ad on social media for an \"instant loan in 5 minutes, no documents\". The app asked for permission to read her contacts and photos, and she clicked Allow without thinking. She got only ₹6,500 after \"processing charges\", and was told to repay ₹12,000 within 7 days. When she could not pay on day 6, she started getting calls and WhatsApp messages from different numbers abusing her. They sent edited photos of her to people in her contact list and threatened to send more. She was scared and ashamed to tell anyone. Finally her daughter helped her call 1930 and file a complaint on cybercrime.gov.in, and uninstalled the app. Nobody should go through this alone.\n",
+  "redaction_counts": {},
+  "image_scan": null,
+  "analysis": {
+    "is_scam_related": true,
+    "scam_type": "loan_app",
+    "scam_name": "Instant loan app with hidden fees",
+    "summary": "A fake instant‑loan app lured users with quick cash, stole contacts and threatened them for repayment.",
+    "channel": "app",
+    "hook": "Instant loan apps can steal your contacts",
+    "lure_excerpt": "Instant loan, no documents, money in 5 minutes",
+    "warning_signs": [
+      {
+        "icon": "app",
+        "text": "Loan promised minutes, no documents required"
+      },
+      {
+        "icon": "badge",
+        "text": "App requests contacts and photo permissions"
+      },
+      {
+        "icon": "phone",
+        "text": "Harassment calls demand repayment quickly"
+      }
+    ],
+    "targets": "Adults seeking quick cash",
+    "actions": [
+      {
+        "icon": "shield",
+        "text": "Report to 1930 and uninstall app"
+      },
+      {
+        "icon": "phone",
+        "text": "Never share OTP or PIN"
+      }
+    ],
+    "source": "model"
+  },
+  "safety_issues": {
+    "hi": [],
+    "en": [],
+    "mr": [],
+    "te": [],
+    "kn": [],
+    "gu": [],
+    "ml": []
+  },
+  "files": {
+    "hi": {
+      "poster": [
+        "poster_phone.jpg",
+        "poster_A4.pdf",
+        "poster_A4.png",
+        "poster_bw_check.jpg"
+      ],
+      "carousel": [
+        "carousel_01.jpg",
+        "carousel_02.jpg",
+        "carousel_03.jpg",
+        "carousel_04.jpg",
+        "carousel_05.jpg",
+        "carousel_06.jpg",
+        "carousel_07.jpg",
+        "carousel.pdf"
+      ],
+      "reel": {
+        "file": "reel.mp4",
+        "seconds": 34.2
+      }
+    },
+    "en": {
+      "poster": [
+        "poster_phone.jpg",
+        "poster_A4.pdf",
+        "poster_A4.png",
+        "poster_bw_check.jpg"
+      ],
+      "carousel": [
+        "carousel_01.jpg",
+        "carousel_02.jpg",
+        "carousel_03.jpg",
+        "carousel_04.jpg",
+        "carousel_05.jpg",
+        "carousel_06.jpg",
+        "carousel_07.jpg",
+        "carousel.pdf"
+      ],
+      "reel": {
+        "file": "reel.mp4",
+        "seconds": 29.9
+      }
+    },
+    "mr": {
+      "poster": [
+        "poster_phone.jpg",
+        "poster_A4.pdf",
+        "poster_A4.png",
+        "poster_bw_check.jpg"
+      ],
+      "carousel": [
+        "carousel_01.jpg",
+        "carousel_02.jpg",
+        "carousel_03.jpg",
+        "carousel_04.jpg",
+        "carousel_05.jpg",
+        "carousel_06.jpg",
+        "carousel_07.jpg",
+        "carousel.pdf"
+      ],
+      "reel": {
+        "file": "reel.mp4",
+        "seconds": 32.3
+      }
+    },
+    "te": {
+      "poster": [
+        "poster_phone.jpg",
+        "poster_A4.pdf",
+        "poster_A4.png",
+        "poster_bw_check.jpg"
+      ],
+      "carousel": [
+        "carousel_01.jpg",
+        "carousel_02.jpg",
+        "carousel_03.jpg",
+        "carousel_04.jpg",
+        "carousel_05.jpg",
+        "carousel_06.jpg",
+        "carousel_07.jpg",
+        "carousel.pdf"
+      ],
+      "reel": {
+        "file": "reel.mp4",
+        "seconds": 25.7
+      }
+    },
+    "kn": {
+      "poster": [
+        "poster_phone.jpg",
+        "poster_A4.pdf",
+        "poster_A4.png",
+        "poster_bw_check.jpg"
+      ],
+      "carousel": [
+        "carousel_01.jpg",
+        "carousel_02.jpg",
+        "carousel_03.jpg",
+        "carousel_04.jpg",
+        "carousel_05.jpg",
+        "carousel_06.jpg",
+        "carousel_07.jpg",
+        "carousel.pdf"
+      ],
+      "reel": {
+        "file": "reel.mp4",
+        "seconds": 33.5
+      }
+    },
+    "gu": {
+      "poster": [
+        "poster_phone.jpg",
+        "poster_A4.pdf",
+        "poster_A4.png",
+        "poster_bw_check.jpg"
+      ],
+      "carousel": [
+        "carousel_01.jpg",
+        "carousel_02.jpg",
+        "carousel_03.jpg",
+        "carousel_04.jpg",
+        "carousel_05.jpg",
+        "carousel_06.jpg",
+        "carousel_07.jpg",
+        "carousel.pdf"
+      ],
+      "reel": {
+        "file": "reel.mp4",
+        "seconds": 34.8
+      }
+    },
+    "ml": {
+      "poster": [
+        "poster_phone.jpg",
+        "poster_A4.pdf",
+        "poster_A4.png",
+        "poster_bw_check.jpg"
+      ],
+      "carousel": [
+        "carousel_01.jpg",
+        "carousel_02.jpg",
+        "carousel_03.jpg",
+        "carousel_04.jpg",
+        "carousel_05.jpg",
+        "carousel_06.jpg",
+        "carousel_07.jpg",
+        "carousel.pdf"
+      ],
+      "reel": {
+        "file": "reel.mp4",
+        "seconds": 34.6
+      }
+    }
+  },
+  "seconds_total": 216.3
+}
