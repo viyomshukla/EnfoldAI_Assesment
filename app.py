@@ -1,4 +1,6 @@
 """EnfoldAI Scam Studio — web app.   Run:  streamlit run app.py"""
+import io
+import zipfile
 import base64
 import json
 import subprocess
@@ -132,7 +134,53 @@ document.getElementById('s{key}').onclick = async () => {{
 }};
 </script>""", height=52)
 
+def create_awareness_pack(run_dir):
+    buffer = io.BytesIO()
+    root = Path(run_dir)
 
+    allowed_files = {
+        "poster_phone.jpg",
+        "poster_A4.pdf",
+        "poster_A4.png",
+        "poster_bw_check.jpg",
+        "carousel.pdf",
+        "reel.mp4",
+        "reel_cover.jpg",
+        "reel_captions.srt",
+        "reel_script.txt",
+        "alt_text.txt",
+        "share_text.txt"
+    }
+
+    with zipfile.ZipFile(
+        buffer,
+        "w",
+        zipfile.ZIP_DEFLATED
+    ) as archive:
+
+        for lang in LANGUAGES:
+            folder = root / lang
+
+            if not folder.is_dir():
+                continue
+
+            for file in folder.iterdir():
+                if not file.is_file():
+                    continue
+
+                if (
+                    file.name in allowed_files
+                    or (
+                        file.name.startswith("carousel_")
+                        and file.suffix == ".jpg"
+                    )
+                ):
+                    archive.write(
+                        file,
+                        file.relative_to(root)
+                    )
+
+    return buffer.getvalue()
 run_dir = st.session_state.get("run")
 if run_dir and Path(run_dir, "report.json").exists():
     rep = json.loads(Path(run_dir, "report.json").read_text(encoding="utf-8"))
@@ -202,7 +250,21 @@ if run_dir and Path(run_dir, "report.json").exists():
         if rep.get("image_scan"):
             st.json(rep["image_scan"])
         st.text_area("Input after redaction", rep["redacted_input"], height=140, disabled=True)
+        st.subheader("📦 Complete Awareness Pack")
 
+    st.caption(
+        "Download generated posters, reels, carousel slides, "
+        "captions and WhatsApp messages together."
+    )
+
+    st.download_button(
+        label="⬇️ Download Complete Awareness Pack",
+        data=create_awareness_pack(run_dir),
+        file_name="EnfoldAI_Awareness_Pack.zip",
+        mime="application/zip",
+        use_container_width=True,
+        key="complete_awareness_pack"
+    )
     for lang in rep["languages"]:
         d = Path(run_dir) / lang
         share = (d / "share_text.txt").read_text(encoding="utf-8") if (d / "share_text.txt").exists() else ""
