@@ -1,0 +1,40 @@
+{
+  "scam_name": "Fake bank KYC update",
+  "headline": "Your bank never blocks accounts over SMS",
+  "hook_spoken": "Your bank never blocks accounts over SMS",
+  "lure_excerpt": "Your account will be blocked today. Update KYC now.",
+  "signs": [
+    {
+      "icon": "clock",
+      "short": "Threat: account blocked today",
+      "spoken": "Warning sign: Threat, account blocked today"
+    },
+    {
+      "icon": "link",
+      "short": "A link to 'update KYC'",
+      "spoken": "Warning sign: A link to 'update KYC'"
+    },
+    {
+      "icon": "lock",
+      "short": "Asks for OTP, PIN or card number",
+      "spoken": "Warning sign: Asks for OTP, PIN or card number"
+    }
+  ],
+  "actions": [
+    {
+      "icon": "stop",
+      "short": "Don't click. Visit your branch or official app",
+      "spoken": "Don't click. Visit your branch or official app"
+    },
+    {
+      "icon": "lock",
+      "short": "Never share OTP or PIN with anyone",
+      "spoken": "Never share OTP or PIN with anyone"
+    }
+  ],
+  "share_text": "SCAM ALERT: Your bank never blocks accounts over SMS. Call 1930 · cybercrime.gov.in",
+  "alt_text": "SCAM ALERT — Your bank never blocks accounts over SMS. Threat: account blocked today; A link to 'update KYC'; Asks for OTP, PIN or card number. Call 1930",
+  "source": "curated",
+  "lang": "en",
+  "safety_issues": []
+}

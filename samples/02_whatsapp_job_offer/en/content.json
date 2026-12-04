@@ -1,0 +1,40 @@
+{
+  "scam_name": "Fake job / task scam",
+  "headline": "Easy money for 'likes' is a trap",
+  "hook_spoken": "Easy money for 'likes' is a trap",
+  "lure_excerpt": "Earn ₹5,000 daily. Just like videos from home.",
+  "signs": [
+    {
+      "icon": "money",
+      "short": "Pays small amounts first to win trust",
+      "spoken": "Warning sign: Pays small amounts first to win trust"
+    },
+    {
+      "icon": "chart",
+      "short": "Asks you to 'invest' for bigger tasks",
+      "spoken": "Warning sign: Asks you to 'invest' for bigger tasks"
+    },
+    {
+      "icon": "briefcase",
+      "short": "Job offer with no interview",
+      "spoken": "Warning sign: Job offer with no interview"
+    }
+  ],
+  "actions": [
+    {
+      "icon": "stop",
+      "short": "Real jobs never ask you to pay",
+      "spoken": "Real jobs never ask you to pay"
+    },
+    {
+      "icon": "phone",
+      "short": "Stop chatting and block the contact",
+      "spoken": "Stop chatting and block the contact"
+    }
+  ],
+  "share_text": "SCAM ALERT: Easy money for 'likes' is a trap. Call 1930 · cybercrime.gov.in",
+  "alt_text": "SCAM ALERT — Easy money for 'likes' is a trap. Pays small amounts first to win trust; Asks you to 'invest' for bigger tasks; Job offer with no interview. Call 1930",
+  "source": "curated",
+  "lang": "en",
+  "safety_issues": []
+}

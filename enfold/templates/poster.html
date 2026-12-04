@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}"><head><meta charset="utf-8"><title>{{ c.headline }}</title>
+<style>
+{{ css }}
+.hero { padding: calc(var(--u) * 3.4) calc(var(--u) * 5) calc(var(--u) * 1); display: flex; gap: calc(var(--u) * 4); align-items: center; }
+.hero .circle { width: calc(var(--u) * 19); height: calc(var(--u) * 19); }
+.hero .circle svg { width: 62%; height: 62%; }
+.hero .name { font-size: calc(var(--u) * 3.8); font-weight: 800; text-transform: uppercase; letter-spacing: .03em; margin-bottom: calc(var(--u) * 1.4); }
+.hero h1 { font-size: calc(var(--u) * {{ 7 if c.headline|length < 34 else 6 }}); }
+.section { margin: calc(var(--u) * 1.6) calc(var(--u) * 5) 0; }
+.section h2 { font-size: calc(var(--u) * 3.6); font-weight: 800; margin-bottom: calc(var(--u) * 1.6); }
+.signs { display: flex; flex-direction: column; gap: calc(var(--u) * 1.4); }
+.sign { background: var(--white); border: calc(var(--u) * .6) solid var(--black); border-radius: calc(var(--u) * 3);
+  display: flex; align-items: center; gap: calc(var(--u) * 3); padding: calc(var(--u) * 1.4) calc(var(--u) * 3);
+  font-size: calc(var(--u) * 4.1); font-weight: 700; }
+.sign .circle { width: calc(var(--u) * 8.5); height: calc(var(--u) * 8.5); }
+.sign .circle svg { width: 60%; height: 60%; }
+.do { background: var(--black); color: var(--white); border-radius: calc(var(--u) * 3); display: flex; align-items: center;
+  gap: calc(var(--u) * 3); padding: calc(var(--u) * 2) calc(var(--u) * 3); font-size: calc(var(--u) * 4.3); font-weight: 800; }
+.do svg { width: calc(var(--u) * 8.5); height: calc(var(--u) * 8.5); flex: none; color: var(--yellow); }
+.main { flex: 1; min-height: 0; overflow: hidden; padding-bottom: calc(var(--u) * 2); }
+.footer .n1930 { font-size: calc(var(--u) * 13); }
+.helplines { font-size: calc(var(--u) * 3.1); white-space: nowrap; }
+.v-phone .hero h1 { font-size: calc(var(--u) * 6.4); }
+.footer { padding-top: calc(var(--u) * 2.6); padding-bottom: calc(var(--u) * 2.6); }
+.v-a4 .hero { padding-top: calc(var(--u) * 7); }
+.v-a4 .section { margin-top: calc(var(--u) * 4); }
+</style></head>
+<body><div class="page {{ variant }}" role="img" aria-label="{{ c.alt_text }}">
+  <div class="band">{{ icon('warning') }}<span>{{ ui.alert }}</span><span class="brand">{{ ui.made }} <b>EnfoldAI</b></span></div>
+  <div class="main fit">
+  <div class="hero">
+    <div class="circle white">{{ icon(scam_icon) }}</div>
+    <div><div class="name">{{ c.scam_name }}</div><h1>{{ c.headline }}</h1></div>
+  </div>
+  <div class="section">
+    <h2>{{ ui.signs }}</h2>
+    <div class="signs">
+      {% for s in c.signs[:3] %}<div class="sign"><div class="circle">{{ icon(s.icon) }}</div><div>{{ s.short }}</div></div>{% endfor %}
+    </div>
+  </div>
+  <div class="section">
+    <h2>{{ ui.do }}</h2>
+    <div class="do">{{ icon('check') }}<div>{{ c.actions[0].short }}</div></div>
+  </div>
+  </div>
+  <div class="footer">
+    <div class="n1930">1930</div>
+    <div class="helplines">
+      <b>{{ ui.call }}</b>
+      <span>{{ ui.report }}: <b>cybercrime.gov.in</b></span>
+      <span class="small">{{ ui.chakshu_short }} · sancharsaathi.gov.in</span>
+    </div>
+  </div>
+</div></body></html>

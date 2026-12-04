@@ -1,0 +1,99 @@
+{
+  "brand": "EnfoldAI",
+  "input_kind": "text",
+  "engine": "offline (curated knowledge base)",
+  "audience": "family",
+  "languages": [
+    "hi",
+    "en"
+  ],
+  "redacted_input": "PUBLIC ADVISORY (sample written for EnfoldAI demo): Beware of \"Digital Arrest\" calls.\nCitizens are receiving video calls from people posing as officers of the CBI, Narcotics Bureau, Customs or state police. The callers say a parcel in the victim's name contained drugs or fake passports, or that the victim's Aadhaar was used for money laundering. Victims are told they are under \"digital arrest\", must stay on the video call, must not tell family members, and must transfer money to a \"verification account\" to clear their name. The callers often wear uniforms and show fake ID cards and court documents.\nThere is no such thing as \"digital arrest\" in Indian law. No police or investigation agency will ask you to transfer money or keep you on a video call. If you receive such a call, disconnect, inform your family and report it immediately on the National Cyber Crime Helpline 1930 or at cybercrime.gov.in. Suspected fraud calls can also be reported on Chakshu at sancharsaathi.gov.in.\n",
+  "redaction_counts": {},
+  "image_scan": null,
+  "analysis": {
+    "is_scam_related": true,
+    "scam_type": "digital_arrest",
+    "scam_name": "'Digital arrest' scam",
+    "summary": "Looks like a 'digital arrest' scam (offline keyword match).",
+    "channel": "other",
+    "hook": "Police never arrest anyone on a video call",
+    "lure_excerpt": "This is CBI. A case is filed in your name.",
+    "warning_signs": [
+      {
+        "icon": "badge",
+        "text": "Caller claims to be police, CBI or customs"
+      },
+      {
+        "icon": "video",
+        "text": "Keeps you on a video call for hours"
+      },
+      {
+        "icon": "money",
+        "text": "Demands money to 'clear your name'"
+      }
+    ],
+    "targets": "Anyone with a phone",
+    "actions": [
+      {
+        "icon": "phone",
+        "text": "Hang up. Tell your family right away"
+      },
+      {
+        "icon": "stop",
+        "text": "No real agency asks you to transfer money"
+      }
+    ],
+    "source": "offline"
+  },
+  "safety_issues": {
+    "hi": [],
+    "en": []
+  },
+  "files": {
+    "hi": {
+      "poster": [
+        "poster_phone.jpg",
+        "poster_A4.pdf",
+        "poster_A4.png",
+        "poster_bw_check.jpg"
+      ],
+      "carousel": [
+        "carousel_01.jpg",
+        "carousel_02.jpg",
+        "carousel_03.jpg",
+        "carousel_04.jpg",
+        "carousel_05.jpg",
+        "carousel_06.jpg",
+        "carousel_07.jpg",
+        "carousel.pdf"
+      ],
+      "reel": {
+        "file": "reel.mp4",
+        "seconds": 33.5
+      }
+    },
+    "en": {
+      "poster": [
+        "poster_phone.jpg",
+        "poster_A4.pdf",
+        "poster_A4.png",
+        "poster_bw_check.jpg"
+      ],
+      "carousel": [
+        "carousel_01.jpg",
+        "carousel_02.jpg",
+        "carousel_03.jpg",
+        "carousel_04.jpg",
+        "carousel_05.jpg",
+        "carousel_06.jpg",
+        "carousel_07.jpg",
+        "carousel.pdf"
+      ],
+      "reel": {
+        "file": "reel.mp4",
+        "seconds": 31.1
+      }
+    }
+  },
+  "seconds_total": 18.9
+}

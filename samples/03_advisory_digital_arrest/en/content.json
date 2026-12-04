@@ -1,0 +1,40 @@
+{
+  "scam_name": "'Digital arrest' scam",
+  "headline": "Police never arrest anyone on a video call",
+  "hook_spoken": "Police never arrest anyone on a video call",
+  "lure_excerpt": "This is CBI. A case is filed in your name.",
+  "signs": [
+    {
+      "icon": "badge",
+      "short": "Caller claims to be police, CBI or customs",
+      "spoken": "Warning sign: Caller claims to be police, CBI or customs"
+    },
+    {
+      "icon": "video",
+      "short": "Keeps you on a video call for hours",
+      "spoken": "Warning sign: Keeps you on a video call for hours"
+    },
+    {
+      "icon": "money",
+      "short": "Demands money to 'clear your name'",
+      "spoken": "Warning sign: Demands money to 'clear your name'"
+    }
+  ],
+  "actions": [
+    {
+      "icon": "phone",
+      "short": "Hang up. Tell your family right away",
+      "spoken": "Hang up. Tell your family right away"
+    },
+    {
+      "icon": "stop",
+      "short": "No real agency asks you to transfer money",
+      "spoken": "No real agency asks you to transfer money"
+    }
+  ],
+  "share_text": "SCAM ALERT: Police never arrest anyone on a video call. Call 1930 · cybercrime.gov.in",
+  "alt_text": "SCAM ALERT — Police never arrest anyone on a video call. Caller claims to be police, CBI or customs; Keeps you on a video call for hours; Demands money to 'clear your name'. Call 1930",
+  "source": "curated",
+  "lang": "en",
+  "safety_issues": []
+}

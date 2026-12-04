@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}"><head><meta charset="utf-8"><title>{{ kind }}</title>
+<style>
+{{ css }}
+.body { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--u) * 6);
+  gap: calc(var(--u) * 5); }
+.big .circle { width: calc(var(--u) * 34); height: calc(var(--u) * 34); margin: 0 auto; }
+.big .circle svg { width: 60%; height: 60%; }
+.title { font-size: calc(var(--u) * {{ title_size }}); font-weight: 900; line-height: 1.15; text-align: center; }
+.sub { font-size: calc(var(--u) * 4.6); font-weight: 700; text-align: center; }
+.count { text-align: center; }
+.actions { display: flex; flex-direction: column; gap: calc(var(--u) * 3); }
+.action { background: var(--black); color: var(--white); border-radius: calc(var(--u) * 3); display: flex; align-items: center;
+  gap: calc(var(--u) * 3); padding: calc(var(--u) * 4); font-size: calc(var(--u) * 5.6); font-weight: 800; }
+.action svg { width: calc(var(--u) * 13); height: calc(var(--u) * 13); flex: none; color: var(--yellow); }
+.help { background: var(--black); color: var(--white); }
+.help .n1930 { font-size: calc(var(--u) * 30); text-align: center; }
+.help .line { font-size: calc(var(--u) * 5); text-align: center; font-weight: 700; }
+.help .line b { color: var(--yellow); }
+.swipe { position: absolute; right: calc(var(--u) * 5); bottom: calc(var(--u) * 4); font-weight: 800; font-size: calc(var(--u) * 4.2); }
+.pager { position: absolute; left: calc(var(--u) * 5); bottom: calc(var(--u) * 4); font-weight: 800; font-size: calc(var(--u) * 3.6); }
+/* reel only */
+.caption { margin: 0 calc(var(--u) * 5) calc(var(--u) * 12); background: var(--black); color: var(--white);
+  border-radius: calc(var(--u) * 3); padding: calc(var(--u) * 3.4) calc(var(--u) * 4);
+  font-size: calc(var(--u) * {{ 6.4 if caption and caption|length < 40 else 5.4 }}); font-weight: 800; text-align: center; min-height: calc(var(--u) * 18);
+  display: flex; align-items: center; justify-content: center; }
+.help .caption { background: var(--yellow); color: var(--black); }
+.progress { position: absolute; left: 0; bottom: 0; height: calc(var(--u) * 1.6); background: var(--black); width: {{ progress }}%; }
+.help .progress { background: var(--yellow); }
+.reel .band { padding-top: calc(var(--u) * 9); }
+</style></head>
+<body><div class="page {{ 'help' if kind == 'help' else '' }} {{ 'reel' if reel else '' }}">
+  <div class="band">{{ icon('warning') }}<span>{{ ui.alert }}</span><span class="brand">{{ ui.made }} <b>EnfoldAI</b></span></div>
+  <div class="body fit">
+  {% if kind == 'cover' %}
+    <div class="big"><div class="circle white">{{ icon(scam_icon) }}</div></div>
+    <div class="count"><span class="chip">{{ c.scam_name }}</span></div>
+    <div class="title">{{ c.headline }}</div>
+  {% elif kind == 'lure' %}
+    <div class="sub">{{ ui.message_label }}</div>
+    <div class="phone"><div class="stamp">{{ ui.fake }}</div>
+      <div class="who"><div class="avatar"></div><span>Unknown · [number hidden]</span></div>
+      <div class="bubble">{{ c.lure_excerpt }}</div></div>
+  {% elif kind == 'sign' %}
+    <div class="count"><span class="chip">{{ ui.sign_n }} {{ n }}/{{ total }}</span></div>
+    <div class="big"><div class="circle">{{ icon(item.icon) }}</div></div>
+    <div class="title">{{ item.short }}</div>
+  {% elif kind == 'action' %}
+    <div class="title">{{ ui.do }}</div>
+    <div class="actions">{% for a in c.actions %}<div class="action">{{ icon('check') }}<div>{{ a.short }}</div></div>{% endfor %}</div>
+  {% elif kind == 'help' %}
+    <div class="title" style="color: var(--yellow)">{{ ui.help }}</div>
+    <div class="n1930">1930</div>
+    {% if reel %}<div class="line">{{ ui.call_sub }}</div>{% endif %}
+    <div class="line">{{ ui.report }}: <b>cybercrime.gov.in</b></div>
+    <div class="line" style="font-size: calc(var(--u) * 4.4)">{{ ui.chakshu_short }}<br><b>sancharsaathi.gov.in</b></div>
+  {% endif %}
+  </div>
+  {% if reel %}<div class="caption">{{ caption }}</div><div class="progress"></div>
+  {% else %}<div class="pager">{{ n_slide }}/{{ n_slides }}</div>{% if kind != 'help' %}<div class="swipe">{{ ui.swipe }}</div>{% endif %}{% endif %}
+</div></body></html>
